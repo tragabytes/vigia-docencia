@@ -3,7 +3,7 @@
     "id": "T-01",
     "name": "Consejería de Educación CM",
     "desc": "Comunidad de Madrid — Consejería de Educación, Ciencia y Universidades",
-    "hits": 45,
+    "hits": 46,
     "active": true,
     "nearest_deadline": null,
     "days_until": null,
@@ -54,14 +54,15 @@
       "30e8dd034c0255b5",
       "8a11206dd33bce22",
       "5d55513cbe2aa893",
-      "ca748da1b08af0c7"
+      "ca748da1b08af0c7",
+      "93b79ea8d96f2d89"
     ]
   },
   {
     "id": "T-02",
     "name": "Ministerio de Educación",
     "desc": "Ministerio de Educación, Formación Profesional y Deportes (MEFD)",
-    "hits": 11,
+    "hits": 12,
     "active": true,
     "nearest_deadline": null,
     "days_until": null,
@@ -78,7 +79,8 @@
       "30ee1d04703529a6",
       "1fe363a479ff33d2",
       "441e43748ed46594",
-      "c3eebd116081bd10"
+      "c3eebd116081bd10",
+      "012a303169dc2d41"
     ]
   },
   {
@@ -88,7 +90,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 29,
+    "days_until": 28,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -137,7 +139,7 @@
     "id": "T-07",
     "name": "EOI Madrid",
     "desc": "Escuelas Oficiales de Idiomas (Español para extranjeros, especialidad 006)",
-    "hits": 47,
+    "hits": 48,
     "active": true,
     "nearest_deadline": null,
     "days_until": null,
@@ -190,7 +192,8 @@
       "30e8dd034c0255b5",
       "8a11206dd33bce22",
       "5d55513cbe2aa893",
-      "ca748da1b08af0c7"
+      "ca748da1b08af0c7",
+      "93b79ea8d96f2d89"
     ]
   },
   {
@@ -248,7 +251,7 @@
     "hits": 6,
     "active": true,
     "nearest_deadline": "2026-12-15",
-    "days_until": 13,
+    "days_until": 12,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -317,7 +320,7 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2026-12-26",
-    "days_until": 24,
+    "days_until": 23,
     "urgent": false,
     "latest_phase": "otro",
     "item_ids": [
