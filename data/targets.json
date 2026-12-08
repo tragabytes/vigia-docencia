@@ -91,7 +91,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 24,
+    "days_until": 23,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -252,8 +252,8 @@
     "hits": 6,
     "active": true,
     "nearest_deadline": "2026-12-15",
-    "days_until": 8,
-    "urgent": false,
+    "days_until": 7,
+    "urgent": true,
     "latest_phase": "convocatoria",
     "item_ids": [
       "339748dbe4244718",
@@ -321,7 +321,7 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2026-12-26",
-    "days_until": 19,
+    "days_until": 18,
     "urgent": false,
     "latest_phase": "otro",
     "item_ids": [
@@ -346,10 +346,10 @@
     "name": "Ayto. Pozuelo",
     "desc": "Pozuelo de Alarcón — Patronato de Cultura (música, plástica)",
     "hits": 1,
-    "active": true,
-    "nearest_deadline": "2026-12-07",
-    "days_until": 0,
-    "urgent": true,
+    "active": false,
+    "nearest_deadline": null,
+    "days_until": null,
+    "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
       "36796fb30803a30f"
