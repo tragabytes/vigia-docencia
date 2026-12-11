@@ -5,8 +5,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
-    "total_hits": 75
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
+    "total_hits": 78
   },
   {
     "name": "boe",
@@ -14,7 +14,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
     "total_hits": 353
   },
   {
@@ -23,7 +23,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
     "total_hits": 0
   },
   {
@@ -32,8 +32,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
-    "total_hits": 5
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
+    "total_hits": 6
   },
   {
     "name": "novedades_rrhh",
@@ -41,8 +41,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
-    "total_hits": 30
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
+    "total_hits": 33
   },
   {
     "name": "profesoresdeele",
@@ -50,7 +50,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
     "total_hits": 8
   },
   {
@@ -59,7 +59,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
     "total_hits": 2
   },
   {
@@ -68,7 +68,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
     "total_hits": 1
   },
   {
@@ -77,7 +77,7 @@
     "status": "error",
     "code": 200,
     "detail": "HTTP OK pero el selector no devolvió elementos (posible parser roto)",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
     "total_hits": 148
   },
   {
@@ -86,7 +86,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
     "total_hits": 180
   },
   {
@@ -95,7 +95,7 @@
     "status": "error",
     "code": 200,
     "detail": "HTTP OK pero el selector no devolvió elementos (posible parser roto) — listados vacíos: https://ceu.wd3.myworkdayjobs.com/wday/cxs/ceu/COL/jobs, https://internationalschools.wd3.myworkdayjobs.com/wday/cxs/internationalschools/ISPCareers/jobs",
-    "last_probe_at": "2026-12-09T22:51:37.598426+00:00",
+    "last_probe_at": "2026-12-11T00:50:10.683156+00:00",
     "total_hits": 1
   }
 ]

@@ -3,12 +3,12 @@
     "id": "T-01",
     "name": "Consejería de Educación CM",
     "desc": "Comunidad de Madrid — Consejería de Educación, Ciencia y Universidades",
-    "hits": 47,
+    "hits": 48,
     "active": true,
     "nearest_deadline": null,
     "days_until": null,
     "urgent": false,
-    "latest_phase": "admitidos_provisional",
+    "latest_phase": "otro",
     "item_ids": [
       "e473d71ab78a71e4",
       "bd142fa527600138",
@@ -56,7 +56,8 @@
       "5d55513cbe2aa893",
       "ca748da1b08af0c7",
       "93b79ea8d96f2d89",
-      "06ce41a05b95db40"
+      "06ce41a05b95db40",
+      "2eb6bf47c232cd0b"
     ]
   },
   {
@@ -91,7 +92,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 22,
+    "days_until": 20,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -252,7 +253,7 @@
     "hits": 6,
     "active": true,
     "nearest_deadline": "2026-12-15",
-    "days_until": 6,
+    "days_until": 4,
     "urgent": true,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -321,7 +322,7 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2026-12-26",
-    "days_until": 17,
+    "days_until": 15,
     "urgent": false,
     "latest_phase": "otro",
     "item_ids": [
