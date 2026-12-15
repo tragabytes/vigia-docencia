@@ -5,8 +5,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
-    "total_hits": 78
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
+    "total_hits": 80
   },
   {
     "name": "boe",
@@ -14,8 +14,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
-    "total_hits": 356
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
+    "total_hits": 358
   },
   {
     "name": "cervantes",
@@ -23,7 +23,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
     "total_hits": 0
   },
   {
@@ -32,7 +32,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
     "total_hits": 6
   },
   {
@@ -41,7 +41,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
     "total_hits": 34
   },
   {
@@ -50,7 +50,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
     "total_hits": 8
   },
   {
@@ -59,7 +59,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
     "total_hits": 2
   },
   {
@@ -68,7 +68,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
     "total_hits": 1
   },
   {
@@ -77,7 +77,7 @@
     "status": "error",
     "code": 200,
     "detail": "HTTP OK pero el selector no devolvió elementos (posible parser roto)",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
     "total_hits": 148
   },
   {
@@ -86,8 +86,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
-    "total_hits": 180
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
+    "total_hits": 200
   },
   {
     "name": "workday",
@@ -95,7 +95,7 @@
     "status": "error",
     "code": 200,
     "detail": "HTTP OK pero el selector no devolvió elementos (posible parser roto) — listados vacíos: https://ceu.wd3.myworkdayjobs.com/wday/cxs/ceu/COL/jobs, https://internationalschools.wd3.myworkdayjobs.com/wday/cxs/internationalschools/ISPCareers/jobs",
-    "last_probe_at": "2026-12-12T00:55:38.303910+00:00",
+    "last_probe_at": "2026-12-15T04:15:13.409779+00:00",
     "total_hits": 1
   }
 ]
