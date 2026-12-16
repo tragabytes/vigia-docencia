@@ -93,7 +93,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 16,
+    "days_until": 15,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -253,9 +253,9 @@
     "desc": "Inspired Education — Mirabal, Kensington, King's, San Patricio, Everest",
     "hits": 6,
     "active": true,
-    "nearest_deadline": "2026-12-15",
-    "days_until": 0,
-    "urgent": true,
+    "nearest_deadline": "2027-02-01",
+    "days_until": 47,
+    "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
       "339748dbe4244718",
@@ -323,7 +323,7 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2026-12-26",
-    "days_until": 11,
+    "days_until": 10,
     "urgent": false,
     "latest_phase": "otro",
     "item_ids": [
