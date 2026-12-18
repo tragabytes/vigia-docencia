@@ -94,7 +94,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 14,
+    "days_until": 13,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -143,12 +143,12 @@
     "id": "T-07",
     "name": "EOI Madrid",
     "desc": "Escuelas Oficiales de Idiomas (Español para extranjeros, especialidad 006)",
-    "hits": 49,
+    "hits": 50,
     "active": true,
-    "nearest_deadline": null,
-    "days_until": null,
+    "nearest_deadline": "2026-12-29",
+    "days_until": 11,
     "urgent": false,
-    "latest_phase": "otro",
+    "latest_phase": "convocatoria",
     "item_ids": [
       "e473d71ab78a71e4",
       "bd142fa527600138",
@@ -198,7 +198,8 @@
       "5d55513cbe2aa893",
       "ca748da1b08af0c7",
       "93b79ea8d96f2d89",
-      "e22b6a78ad57f87f"
+      "e22b6a78ad57f87f",
+      "14a1c0b7d9285141"
     ]
   },
   {
@@ -256,7 +257,7 @@
     "hits": 6,
     "active": true,
     "nearest_deadline": "2027-02-01",
-    "days_until": 46,
+    "days_until": 45,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -325,7 +326,7 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2026-12-26",
-    "days_until": 9,
+    "days_until": 8,
     "urgent": false,
     "latest_phase": "otro",
     "item_ids": [
