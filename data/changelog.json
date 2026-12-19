@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-19",
+    "commit": "21e1e05",
+    "kind": "ci",
+    "scope": "",
+    "title": "el daily no corre dos veces a la vez; lo lanzará un servicio externo",
+    "body": "GitHub arrancaba el horario con 7-13 h de retraso (oct-dic 2026). Un"
+  },
+  {
+    "date": "2026-12-19",
+    "commit": "ae45fa9",
+    "kind": "fix",
+    "scope": "",
+    "title": "TES se lee desde su mapa de ofertas y un mapa vacío es error",
+    "body": "Desde el 19/11 TES contesta a cualquier petición automática con una"
+  },
+  {
     "date": "2026-11-06",
     "commit": "99ff944",
     "kind": "fix",
@@ -13,22 +29,6 @@
     "kind": "feat",
     "scope": "",
     "title": "prueba de Haiku 5.5 con Sonnet 4.6 de testigo; ELE explícito para Spanish teacher",
-    "body": ""
-  },
-  {
-    "date": "2026-10-16",
-    "commit": "184cd28",
-    "kind": "fix",
-    "scope": "ci",
-    "title": "informe del agente de salud con display_report",
-    "body": ""
-  },
-  {
-    "date": "2026-10-16",
-    "commit": "bb2cc4b",
-    "kind": "feat",
-    "scope": "ci",
-    "title": "el agente de salud deja su conclusión en la página del run",
     "body": ""
   }
 ]

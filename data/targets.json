@@ -3,7 +3,7 @@
     "id": "T-01",
     "name": "Consejería de Educación CM",
     "desc": "Comunidad de Madrid — Consejería de Educación, Ciencia y Universidades",
-    "hits": 50,
+    "hits": 51,
     "active": true,
     "nearest_deadline": null,
     "days_until": null,
@@ -59,7 +59,8 @@
       "06ce41a05b95db40",
       "2eb6bf47c232cd0b",
       "1118f12cdbc5a90f",
-      "e22b6a78ad57f87f"
+      "e22b6a78ad57f87f",
+      "09947eb4425a8d73"
     ]
   },
   {
@@ -94,7 +95,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 13,
+    "days_until": 12,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -146,7 +147,7 @@
     "hits": 50,
     "active": true,
     "nearest_deadline": "2026-12-29",
-    "days_until": 11,
+    "days_until": 10,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -257,7 +258,7 @@
     "hits": 6,
     "active": true,
     "nearest_deadline": "2027-02-01",
-    "days_until": 45,
+    "days_until": 44,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -326,8 +327,8 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2026-12-26",
-    "days_until": 8,
-    "urgent": false,
+    "days_until": 7,
+    "urgent": true,
     "latest_phase": "otro",
     "item_ids": [
       "6a1f6c6c65f45268",
