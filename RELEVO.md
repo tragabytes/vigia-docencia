@@ -2,6 +2,8 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**19/12/2026: núcleo v0.17.1.** Si Telegram tarda en contestar, cada envío se intenta 3 veces y lo que no sale se reenvía en el siguiente daily marcado «Con retraso»; antes se perdía (aquí el 18/12: la oposición de Secundaria de la Generalitat Valenciana). Si un daily sale en rojo con `Telegram no respondió: N mensajes guardados`, no se ha perdido nada. Detalle: D48-D53 en vigia-core. Trae también la v0.17.0, que a docencia no le cambia nada (D47).
+
 **Estado (6/11/2026).** En producción con vigia-core **v0.16.2** (mira 3 días hacia atrás). Además de BOE, BOCM y ProfesoresdeELE, desde el 16/10 lee **9 fuentes nuevas** (spec 001): TodoELE, Colegios.es, Novedades de RRHH de la Comunidad, Colegios RC e Inspired (SuccessFactors), CEU e ISP (Workday), SEK (Teamtailor), TES e Instituto Cervantes. Colejobs, la décima, está **desactivada** desde el 6/11 (ver abajo). El alcance del perfil se amplió el 16/10 (regla 1 del `CLAUDE.md`). Detalle y medidas en [`specs/001-buscar-fuentes-docencia/`](specs/001-buscar-fuentes-docencia/).
 
 ## Por comprobar
