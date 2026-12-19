@@ -1,12 +1,14 @@
 """
-Fuente TES (spec 001, catálogo n.º 9). Offline, con el JSON de Next.js
-recortado de la búsqueda real del 16/10/2026.
+Fuente TES (spec 001, catálogo n.º 9), leída desde su mapa de ofertas.
+Offline, con un trozo del mapa real del 19/12/2026.
 
-Fallos que impiden: que un cambio de la página (sin `__NEXT_DATA__`) dé 0
-ofertas en silencio (probe a 0); ofertas de otras lenguas («Teacher of
-French») colándose; avalancha el primer día (fecha de alta → ventana).
+Fallos que impiden:
+- Del 19/11 al 19/12/2026 TES contestó al bot con una comprobación anti-robots
+  («Client Challenge») y el log decía «tes 0 raw items, 0 errores»: un mes sin
+  ofertas sin que nadie lo viera. Un mapa sin ofertas tiene que ser un error.
+- Ofertas de otras lenguas («Teacher of French») colándose.
+- Avalancha el primer día (fecha del mapa → ventana).
 """
-import json
 from datetime import date
 from unittest.mock import MagicMock, patch
 
@@ -15,41 +17,69 @@ from vigia_docencia.sources import tes
 from vigia_docencia.sources.tes import TesSource
 
 
-def _job(i, title, start, employer="Mulberry School for Girls", loc="Tower Hamlets"):
-    return {"id": i, "title": title, "canonicalUrl": f"/jobs/vacancy/x-{i}",
-            "displayLocation": loc, "employer": {"name": employer},
-            "advert": {"startDate": f"{start}T10:20:00.000Z"},
-            "application": {"closeDate": "2026-11-03T00:00:00.000Z"}}
+def _url(slug, lastmod):
+    return (f"<url><loc>https://www.tes.com/jobs/vacancy/{slug}</loc>"
+            f"<lastmod>{lastmod}T08:22:27.503Z</lastmod>"
+            "<changefreq>daily</changefreq><priority>0.7</priority></url>")
 
 
-def _pagina(jobs):
-    data = {"props": {"pageProps": {"initialData": {"jobs": jobs, "numFound": len(jobs)}}}}
-    return f'<html><script id="__NEXT_DATA__" type="application/json">{json.dumps(data)}</script></html>'
+MAPA = (
+    '<?xml version="1.0" encoding="UTF-8"?>'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    + _url("teacher-of-spanish-surrey-2369774", "2026-12-17")
+    + _url("teacher-of-french-merton-2369700", "2026-12-17")
+    + _url("ms-hs-spanish-teacher-samut-prakan-2370444", "2026-12-19")
+    + _url("dp-myp-spanish-teacher-singapore-2362144", "2026-11-20")
+    + "</urlset>"
+)
+
+RETO_ANTIROBOTS = (
+    "<html><head><title>Client Challenge</title></head><body>"
+    "JavaScript is disabled in your browser.</body></html>"
+)
 
 
-HTML = _pagina([
-    _job(2352581, "Spanish Teacher", "2026-10-15"),
-    _job(2352600, "Teacher of French", "2026-10-15"),
-    _job(2352000, "Teacher of Spanish (MFL)", "2026-09-20"),
-])
+def _respuesta(texto):
+    resp = MagicMock(status_code=200, text=texto)
+    resp.raise_for_status = lambda: None
+    return resp
 
 
-def test_solo_espanol_con_fecha_de_alta_y_enlace():
-    items = TesSource()._parse(HTML, None)
-    assert [i.title for i in items] == ["Spanish Teacher", "Teacher of Spanish (MFL)"]
-    assert items[0].date == date(2026, 10, 15)
-    assert items[0].url == "https://www.tes.com/jobs/vacancy/x-2352581"
-    assert items[0].extra["fecha_limite"] == "2026-11-03"
+def test_solo_espanol_con_titulo_fecha_y_enlace():
+    items = TesSource()._parse(MAPA, None)
+    assert [i.title for i in items] == [
+        "Teacher of spanish surrey",
+        "Ms hs spanish teacher samut prakan",
+        "Dp myp spanish teacher singapore",
+    ]
+    assert items[0].date == date(2026, 12, 17)
+    assert items[0].url == "https://www.tes.com/jobs/vacancy/teacher-of-spanish-surrey-2369774"
 
 
 def test_ventana_y_extractor():
-    items = TesSource()._parse(HTML, date(2026, 10, 13))
-    assert [i.title for i in items] == ["Spanish Teacher"]
-    assert extract(items[0]) is not None
+    items = TesSource()._parse(MAPA, date(2026, 12, 16))
+    assert [i.title for i in items] == [
+        "Teacher of spanish surrey", "Ms hs spanish teacher samut prakan",
+    ]
+    assert all(extract(i) is not None for i in items)
 
 
-def test_probe_da_cero_si_la_pagina_cambia():
-    resp = MagicMock(status_code=200, text="<html>rediseño sin __NEXT_DATA__</html>")
-    resp.raise_for_status = lambda: None
-    with patch.object(tes.requests, "get", return_value=resp):
+def test_mapa_sin_ofertas_cuenta_como_error():
+    src = TesSource()
+    with patch.object(tes.requests, "get", return_value=_respuesta(RETO_ANTIROBOTS)):
+        assert src.fetch(date(2026, 12, 16)) == []
+    assert src.last_errors, "un mapa sin ofertas debe dejar un error en el log"
+
+
+def test_mapa_normal_no_deja_error():
+    src = TesSource()
+    with patch.object(tes.requests, "get", return_value=_respuesta(MAPA)):
+        assert len(src.fetch(date(2026, 12, 16))) == 2
+    assert src.last_errors == []
+
+
+def test_probe_cuenta_las_ofertas_del_mapa():
+    with patch.object(tes.requests, "get", return_value=_respuesta(MAPA)):
+        assert TesSource().probe_content_count() == 4
+    with patch.object(tes.requests, "get", return_value=_respuesta(RETO_ANTIROBOTS)):
         assert TesSource().probe_content_count() == 0
