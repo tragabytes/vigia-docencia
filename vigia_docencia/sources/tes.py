@@ -1,22 +1,22 @@
 """
 Fuente TES (tes.com/jobs): el portal británico de empleo docente. Spec 001,
 catálogo n.º 9: profesor de español en colegios del Reino Unido e
-internacionales (~110 activas; muchas piden la habilitación británica, QTS, o
-permiso de trabajo: lo valora el enricher).
+internacionales (muchas piden la habilitación británica, QTS, o permiso de
+trabajo: lo valora el enricher).
 
-La búsqueda (`/jobs/search?keywords=spanish%20teacher&sort=date`) es una página
-Next.js: los datos van en el JSON de `<script id="__NEXT_DATA__">`, en
-`props.pageProps.initialData.jobs`. Cada oferta trae `title`, `canonicalUrl`
-(enlace estable con id), `advert.startDate` (alta), `employer.name` y
-`displayLocation`.
+Desde el 19/11/2026 la búsqueda y la página de cada oferta contestan al bot con
+una comprobación anti-robots («Client Challenge», pide JavaScript), venga de
+GitHub o de donde sea. No se sortea. Se lee el **mapa de ofertas activas** que
+TES publica para los buscadores (enlazado desde su robots.txt), que sí responde:
+~8.300 ofertas, ~70 de español (19/12/2026).
 
-Limitación conocida (16/10/2026): la paginación no funciona por la URL (la
-página ignora `page`), así que solo se leen las 20 más recientes por fecha. Con
-el bot diario basta salvo un día de mucho movimiento.
+Del mapa solo salen la dirección y su fecha de última modificación. El título
+se saca de la dirección (`/jobs/vacancy/teacher-of-spanish-surrey-2369774` →
+«Teacher of spanish surrey»); no hay colegio, ni plazo, ni texto de la oferta.
+Decidido por Laureano (19/12/2026), a prueba dos semanas: ver su `RELEVO.md`.
 """
 from __future__ import annotations
 
-import json
 import logging
 import re
 from datetime import date
@@ -28,74 +28,72 @@ from vigia.sources.base import RawItem, Source
 
 logger = logging.getLogger(__name__)
 
-BASE_URL = "https://www.tes.com"
-SEARCH_URL = f"{BASE_URL}/jobs/search?keywords=spanish%20teacher&sort=date"
+SITEMAP_URL = "https://www.tes.com/aws-sitemap-jobs-active.xml"
 HTTP_TIMEOUT = 30
 
-_NEXT_RE = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
+_URL_RE = re.compile(
+    r"<loc>\s*(https://www\.tes\.com/jobs/vacancy/([^<\s]+))\s*</loc>\s*"
+    r"<lastmod>\s*([^<\s]+)\s*</lastmod>"
+)
+_ID_FINAL_RE = re.compile(r"-\d+$")
 _TITULO_RE = re.compile(r"spanish|espanol")
 
 
 class TesSource(Source):
     name = "tes"
-    probe_url = SEARCH_URL
+    probe_url = SITEMAP_URL
 
     def probe_content_count(self) -> int:
         try:
-            resp = requests.get(SEARCH_URL, headers=self._default_headers(), timeout=HTTP_TIMEOUT)
+            resp = requests.get(SITEMAP_URL, headers=self._default_headers(), timeout=HTTP_TIMEOUT)
             resp.raise_for_status()
-            return len(_ofertas(resp.text))
+            return len(_URL_RE.findall(resp.text))
         except Exception:
             return 0
 
     def fetch(self, since_date: date) -> list[RawItem]:
         try:
-            resp = requests.get(SEARCH_URL, headers=self._default_headers(), timeout=HTTP_TIMEOUT)
+            resp = requests.get(SITEMAP_URL, headers=self._default_headers(), timeout=HTTP_TIMEOUT)
             resp.raise_for_status()
         except Exception as exc:
             logger.warning("TES error: %s", exc)
             self.last_errors.append(str(exc))
             return []
+        if not _URL_RE.search(resp.text):
+            # Del 19/11 al 19/12/2026 la búsqueda devolvía una comprobación
+            # anti-robots con «200 OK» y el log decía «0 errores» un mes entero.
+            msg = "TES: el mapa de ofertas llegó sin ofertas (¿comprobación anti-robots?)"
+            logger.warning(msg)
+            self.last_errors.append(msg)
+            return []
         items = self._parse(resp.text, since_date)
         logger.info("TES: %d ofertas de español en rango", len(items))
         return items
 
-    def _parse(self, html: str, since_date: Optional[date]) -> list[RawItem]:
-        """Página de búsqueda → RawItems de profesor de español. Sin red."""
+    def _parse(self, xml: str, since_date: Optional[date]) -> list[RawItem]:
+        """Mapa de ofertas → RawItems de profesor de español. Sin red."""
         from vigia.config import normalize
 
         out: list[RawItem] = []
-        for job in _ofertas(html):
-            title = (job.get("title") or "").strip()
-            path = (job.get("canonicalUrl") or "").strip()
-            if not title or not path or not _TITULO_RE.search(normalize(title)):
+        for url, slug, lastmod in _URL_RE.findall(xml or ""):
+            palabras = _ID_FINAL_RE.sub("", slug).replace("-", " ").strip()
+            if not palabras or not _TITULO_RE.search(normalize(palabras)):
                 continue
-            pub = _fecha((job.get("advert") or {}).get("startDate"))
+            pub = _fecha(lastmod)
             if since_date is not None and pub < since_date:
                 continue
-            empleador = ((job.get("employer") or {}).get("name") or "").strip()
-            lugar = (job.get("displayLocation") or "").strip()
-            cierre = ((job.get("application") or {}).get("closeDate") or "")[:10]
             out.append(RawItem(
                 source=self.name,
-                url=BASE_URL + path,
-                title=title,
+                url=url,
+                title=palabras[0].upper() + palabras[1:],
                 date=pub,
-                text=f"Oferta de profesor de español (Spanish teacher). {empleador}. {lugar}.",
-                extra={"empleador": empleador, "lugar": lugar, "fecha_limite": cierre},
+                text=(
+                    "Oferta de profesor de español (Spanish teacher) en TES. "
+                    "Solo se conocen el título y el enlace: TES no deja leer "
+                    "la página de la oferta de forma automática."
+                ),
             ))
         return out
-
-
-def _ofertas(html: str) -> list[dict]:
-    m = _NEXT_RE.search(html or "")
-    if not m:
-        return []
-    try:
-        data = json.loads(m.group(1))
-        return list(data["props"]["pageProps"]["initialData"]["jobs"] or [])
-    except (ValueError, KeyError, TypeError):
-        return []
 
 
 def _fecha(iso: Optional[str]) -> date:
