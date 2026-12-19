@@ -603,8 +603,9 @@ PERFIL_DOCENCIA = Profile(
         "oposicion", "bolsa", "concurso_traslados", "interinaje", "temporal",
         "lectorado", "auxiliar", "privada", "ele", "otro",
     ),
-    # Prueba de Haiku 5.5 (spec 002 del núcleo): Sonnet 4.6 de testigo hasta el
-    # 30/10/2026; se avisa si cualquiera de los dos la ve relevante.
+    # Dos modelos de forma fija (Laureano, 19/12/2026; D54 del núcleo): se avisa
+    # si cualquiera de los dos la ve relevante. Haiku solo se dejaba oposiciones;
+    # Sonnet 4.6 solo, los «Teacher of Spanish» británicos y otras ofertas ELE.
     enricher_model="claude-haiku-5-5",
     enricher_model_testigo="claude-sonnet-4-6",
 )
