@@ -502,9 +502,13 @@ PERFIL_DOCENCIA = Profile(
     diff_system_prompt=_DIFF_SYSTEM_PROMPT,
     sources_enabled=("boe", "bocm", "profesoresdeele", "todoele", "colegios_es",
                      "novedades_rrhh", "sap_successfactors",
-                     "workday", "teamtailor", "tes", "cervantes"),
+                     "teamtailor", "tes", "cervantes"),
     # Colejobs sigue registrada abajo pero desactivada (19/10/2026: Cloudflare
     # da 403 a los servidores de GitHub). Para reactivarla, añadir "colejobs".
+    # Workday (CEU e ISP) sigue configurada en `source_params` pero desactivada
+    # (Laureano, 20/12/2026; D63 del núcleo): desde el 16/11 su API contesta a
+    # GitHub con 429, la comprobación anti-robots de Cloudflare. Para
+    # reactivarla, añadir "workday", solo si un run de Actions la lee.
     # El BOCM del fork es una reescritura RSS → fuente custom que sobrescribe la
     # del core (clave "bocm"). El BOE se reusa del core, parametrizado abajo.
     # profesoresdeele: feed RSS de ofertas ELE (categoría "Ofertas de trabajo").
