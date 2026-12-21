@@ -95,7 +95,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 12,
+    "days_until": 10,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -147,7 +147,7 @@
     "hits": 50,
     "active": true,
     "nearest_deadline": "2026-12-29",
-    "days_until": 10,
+    "days_until": 8,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -258,7 +258,7 @@
     "hits": 6,
     "active": true,
     "nearest_deadline": "2027-02-01",
-    "days_until": 44,
+    "days_until": 42,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -327,7 +327,7 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2026-12-26",
-    "days_until": 7,
+    "days_until": 5,
     "urgent": true,
     "latest_phase": "otro",
     "item_ids": [
