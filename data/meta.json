@@ -1,13 +1,13 @@
 {
-  "total_items": 866,
-  "total_today": 7,
-  "total_relevant": 397,
+  "total_items": 869,
+  "total_today": 10,
+  "total_relevant": 400,
   "total_irrelevant": 469,
-  "total_enriched": 866,
+  "total_enriched": 869,
   "total_open_deadlines": 64,
   "by_category": {
     "bolsa": 36,
-    "ele": 370,
+    "ele": 373,
     "lectorado": 11,
     "nombramiento": 195,
     "oep": 3,
@@ -18,7 +18,7 @@
   },
   "days_watching": 238,
   "first_seen_at": "2026-04-26T19:28:50.171469",
-  "last_run_at": "2026-12-21T08:09:55.633080+00:00",
+  "last_run_at": "2026-12-21T17:22:58.401944+00:00",
   "next_run_at": "2026-12-22T08:00:00+00:00",
   "sources_online": 10,
   "sources_total": 11,
@@ -26,5 +26,5 @@
   "targets_urgent": 1,
   "targets_total": 25,
   "version": "0.4.0",
-  "commit": "83ca968"
+  "commit": "df2dddd"
 }

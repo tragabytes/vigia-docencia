@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-21",
+    "commit": "247a3f6",
+    "kind": "feat",
+    "scope": "",
+    "title": "recordatorios solo para procesos públicos (núcleo v0.18.0)",
+    "body": "Las ofertas de colegios (\"privada\") y de ELE (\"ele\") se avisan una vez,"
+  },
+  {
+    "date": "2026-12-20",
+    "commit": "ccab1f6",
+    "kind": "fix",
+    "scope": "",
+    "title": "desactivar Workday (Cloudflare la bloquea a GitHub desde el 16/11)",
+    "body": "Desde el 16/11, la API de Workday contestaba a cada daily con 429 en los"
+  },
+  {
     "date": "2026-12-19",
     "commit": "21e1e05",
     "kind": "ci",
@@ -14,21 +30,5 @@
     "scope": "",
     "title": "TES se lee desde su mapa de ofertas y un mapa vacío es error",
     "body": "Desde el 19/11 TES contesta a cualquier petición automática con una"
-  },
-  {
-    "date": "2026-11-06",
-    "commit": "99ff944",
-    "kind": "fix",
-    "scope": "",
-    "title": "desactivar Colejobs (Cloudflare bloquea los servidores de GitHub)",
-    "body": "Laureano eligió la opción A el 6/11. Se quita de sources_enabled; la fuente"
-  },
-  {
-    "date": "2026-10-16",
-    "commit": "b75bf41",
-    "kind": "feat",
-    "scope": "",
-    "title": "prueba de Haiku 5.5 con Sonnet 4.6 de testigo; ELE explícito para Spanish teacher",
-    "body": ""
   }
 ]

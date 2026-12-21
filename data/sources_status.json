@@ -5,7 +5,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 80
   },
   {
@@ -14,7 +14,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 366
   },
   {
@@ -23,7 +23,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 0
   },
   {
@@ -32,7 +32,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 6
   },
   {
@@ -41,7 +41,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 39
   },
   {
@@ -50,7 +50,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 8
   },
   {
@@ -59,7 +59,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 2
   },
   {
@@ -68,7 +68,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 1
   },
   {
@@ -77,8 +77,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
-    "total_hits": 163
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
+    "total_hits": 166
   },
   {
     "name": "todoele",
@@ -86,16 +86,16 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 200
   },
   {
     "name": "workday",
-    "url": "https://ceu.wd3.myworkdayjobs.com/COL",
-    "status": "error",
-    "code": 200,
-    "detail": "HTTP OK pero el selector no devolvió elementos (posible parser roto) — listados vacíos: https://ceu.wd3.myworkdayjobs.com/wday/cxs/ceu/COL/jobs, https://internationalschools.wd3.myworkdayjobs.com/wday/cxs/internationalschools/ISPCareers/jobs",
-    "last_probe_at": "2026-12-21T08:09:55.633080+00:00",
+    "url": null,
+    "status": "unknown",
+    "code": null,
+    "detail": "sin probe en este run",
+    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
     "total_hits": 1
   }
 ]
