@@ -607,6 +607,10 @@ PERFIL_DOCENCIA = Profile(
         "oposicion", "bolsa", "concurso_traslados", "interinaje", "temporal",
         "lectorado", "auxiliar", "privada", "ele", "otro",
     ),
+    # Recordatorios de cierre de plazo solo para procesos públicos (Laureano,
+    # 21/12/2026; D70-D72 del núcleo): las ofertas de colegios y de ELE se
+    # avisan una vez, al salir. Eran 577 de los 643 recordatorios desde el 16/10.
+    deadline_reminder_excluded_types=("privada", "ele"),
     # Dos modelos de forma fija (Laureano, 19/12/2026; D54 del núcleo): se avisa
     # si cualquiera de los dos la ve relevante. Haiku solo se dejaba oposiciones;
     # Sonnet 4.6 solo, los «Teacher of Spanish» británicos y otras ofertas ELE.
