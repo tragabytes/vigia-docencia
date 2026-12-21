@@ -75,6 +75,10 @@ jobs:
               da 404/410, o la fuente da 0 ofertas con errores de parseo
               repetidos en el log.
             - IGNORAR: timeouts, "Max retries", "Connection", 5xx puntuales.
+            - BLOQUEADA (no es un parser roto): el `detail` o el log dicen
+              "bloqueada por el anti-robots". No la toques ni la esquives: dilo
+              en el informe, con desde cuándo, para que Laureano decida si se
+              desactiva (como Colejobs y Workday).
             Si no hay nada accionable, NO cambies nada: termina diciendo "sin
             roturas de parser esta semana". No abras PRs vacíos.
 
