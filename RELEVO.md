@@ -2,6 +2,13 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**Noche del 21 al 22/12/2026: revisión nocturna** (spec 004 y D78-D91 de vigia-core; qué decide Laureano, arriba de su `DECISIONES.md`). Con el núcleo v0.19.0:
+- **BOCM**: se pide cada edición por su fecha, de lunes a sábado (antes, si fallaba el RSS se perdía el día: pasó el viernes 11/12), y los PDF de uno en uno con 10 s de pausa, como pide su `robots.txt`.
+- **Plazos «N días hábiles»**: los calcula el núcleo. Hasta ahora no había ninguno estimado, así que esas convocatorias no tenían recordatorio.
+- Una oferta de un «English Speaking School» ya no se descarta por el nombre del colegio.
+- **Por comprobar** en el primer daily con v0.19.0: `bocm N raw items, 0 errores` en el log, y que un mensaje de la oposición de la Generalitat Valenciana (cierra el 29/12) sale como recordatorio.
+- **Apagado, lo decide Laureano**: `mensaje_claro` en `vigia_docencia/profile.py` (ejemplos en `specs/004-revision-nocturna/ejemplos.md` del núcleo).
+
 **21/12/2026: recordatorios solo para procesos públicos** (Laureano; núcleo v0.18.0, D70-D72). Del 16/10 al 21/12 llegaron 643 recordatorios de cierre de plazo (mediana 13 al día, máximo 71); 577 eran de ofertas de TodoELE y TES, con hasta tres por oferta. Ahora las ofertas de colegios (`privada`) y de ELE (`ele`) se avisan una vez, al salir, y solo se recuerdan oposiciones, bolsas, traslados, interinidades, lectorados y auxiliares. Un item sin clasificar sí se recuerda. **Por comprobar** en el primer daily con v0.18.0: los `Recordatorios de cierre de plazo` del log, solo de BOE, BOCM o Novedades de RRHH. **Para deshacerlo**: quitar `deadline_reminder_excluded_types` de `vigia_docencia/profile.py`.
 
 **20/12/2026: Workday desactivada** (Laureano; D63-D64 del núcleo). Desde el 16/11, la API de Workday contestaba a cada daily con 429 en los tres portales (CEU, ISP Madrid e ISP español): la comprobación anti-robots de Cloudflare, no un límite de peticiones. El daily salía en verde y la issue de salud #55 decía «posible parser roto». Cuando funcionaba dio una oferta en cuatro semanas (un «Spanish Teacher» de ISP en Panamá). La configuración y su test de punta a punta se quedan en el repo y un test fija que no está activa. **Para reactivarla**: añadir `"workday"` a `sources_enabled` en `vigia_docencia/profile.py` y quitar ese test; solo si un run de Actions la lee (desde otros sitios puede responder bien). La issue #55 debería cerrarse sola en el primer probe sin Workday.

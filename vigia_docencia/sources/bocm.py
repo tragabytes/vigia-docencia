@@ -1,70 +1,47 @@
 """
-Fuente BOCM: tres feeds RSS oficiales + descarga selectiva de PDFs.
-
-A diferencia de vigia-enfermeria (que recurre a estimar números de edición y
-forzar URLs XML), aquí explotamos los RSS oficiales descritos en informe.md:
-
-  - https://www.bocm.es/boletines.rss     (últimos 20 boletines)
-  - https://www.bocm.es/sumarios.rss      (últimos 20 sumarios)
-  - https://www.bocm.es/ultimo-boletin.xml (anuncios detallados del día)
+Fuente BOCM del perfil docente: sumario XML del día + descarga selectiva de PDFs.
 
 Estrategia:
-  1. Descargar `ultimo-boletin.xml` para tener el detalle del día actual
-  2. Filtrar disposiciones de la sección "I.B Autoridades y Personal" cuyo
-     título mencione profesorado/educación/cuerpos 0590-0597 o 0592
-  3. Para títulos ambiguos pero de Consejería de Educación o ayuntamientos
-     del noroeste, descargar el PDF y extraer texto
+  1. Pedir el XML de cada día POR LA FECHA. La web ignora el número de edición
+     de la URL: con cualquiera devuelve la edición de esa fecha, y 404 si ese
+     día no hubo (comprobado el 22/12/2026). Antes se sacaban las ediciones de
+     `boletines.rss` y `sumarios.rss`; el segundo no enlaza ninguna y, si
+     fallaba el primero, el día quedaba a cero sin leerse (9/11, 2/12 y 12/12).
+     El boletín del viernes 11/12/2026 no se leyó nunca por eso.
+  2. Filtrar las disposiciones cuyo título mencione profesorado, educación o los
+     cuerpos docentes.
+  3. Para títulos ambiguos de Consejería de Educación o universidades, descargar
+     el PDF y extraer el texto.
 
-Riesgo conocido: el RSS sólo guarda 20 entradas; si el bot cae más de un día
-puede perderse publicaciones. Mitigación: el cron diario (08:00 UTC) tira del
-feed a tiempo. Para backfill se recurriría a /advanced-search (POST), pendiente
-de Sprint posterior.
-
-Fuente CUSTOM del perfil docente (vigia-docencia): el BOCM del core estima
-ediciones; este reescribe el descubrimiento vía RSS. Se registra en
-`extra_sources={"bocm": BOCMSource}` del perfil y sobrescribe al del core.
+Fuente CUSTOM del perfil docente (vigia-docencia): se registra en
+`extra_sources={"bocm": BOCMSource}` del perfil y sobrescribe a la del core. No
+hereda de ella a propósito: importar la del core desde el perfil la cargaría
+antes de fijarlo, con las palabras clave de enfermería (regla 7 del núcleo).
 """
 from __future__ import annotations
 
-import io
 import logging
-import re
-from datetime import date, datetime, timedelta
+import time
+from datetime import date, timedelta
 from xml.etree import ElementTree as ET
 
 import requests
 
 from vigia.config import normalize
-from vigia.sources.base import RawItem, Source
+from vigia.sources._pdf import download_and_extract_pdf
+from vigia.sources.base import RawItem, Source, con_reintento
 
 logger = logging.getLogger(__name__)
 
-BOCM_HOME = "https://www.bocm.es"
 BOCM_ULTIMO_BOLETIN = "https://www.bocm.es/ultimo-boletin.xml"
-BOCM_BOLETINES_RSS = "https://www.bocm.es/boletines.rss"
-BOCM_SUMARIOS_RSS = "https://www.bocm.es/sumarios.rss"
 
-# Patrones para descubrir boletines en los feeds:
-# - El RSS expone enlaces HTML (`/boletin/bocm-YYYYMMDD-NN`) y PDF
-#   (`/boletin/CM_Boletin_BOCM/YYYY/MM/DD/BOCM-YYYYMMDDNNN.PDF`).
-# - El XML estructurado vive en la misma URL que el PDF pero con extensión
-#   `.xml` y el número siempre con tres dígitos (`NNN`). Ejemplo:
-#     PDF: BOCM-20260425097.PDF
-#     XML: BOCM-20260425097.xml
-# Por tanto: extraemos cualquier referencia a un boletín y construimos la URL
-# XML canónica.
-_BOLETIN_RE = re.compile(
-    r"BOCM-(\d{4})(\d{2})(\d{2})(\d{3})\.(?:PDF|xml)", re.IGNORECASE
-)
-# Fallback: enlace HTML "/boletin/bocm-YYYYMMDD-N" donde N puede no estar
-# zero-padded.
-_HTML_LINK_RE = re.compile(
-    r"/boletin/bocm-(\d{4})(\d{2})(\d{2})-(\d+)", re.IGNORECASE
-)
 BOCM_XML_URL = (
     "https://www.bocm.es/boletin/CM_Boletin_BOCM/{year}/{month:02d}/{day:02d}/"
     "BOCM-{year}{month:02d}{day:02d}{num:03d}.xml"
 )
+
+# Segundos entre un PDF y el siguiente: lo que pide la web en su robots.txt.
+PAUSA_PDF_S = 10
 
 # Organismos que justifican descargar el PDF para inspeccionar el cuerpo
 # cuando el título del sumario es ambiguo pero el contexto sugiere docencia.
@@ -135,129 +112,61 @@ class BOCMSource(Source):
     probe_url = BOCM_ULTIMO_BOLETIN
 
     def fetch(self, since_date: date) -> list[RawItem]:
-        """
-        Tira de tres feeds RSS y consolida los XML que cubran el rango.
-
-        - Para el día corriente y muy reciente: `ultimo-boletin.xml`
-          (anuncios completos con `<disposicion>`).
-        - Para fechas anteriores dentro del rango: enumeramos URLs XML
-          presentes en `boletines.rss` y `sumarios.rss` y filtramos por
-          fecha extraída del nombre del fichero (BOCM-YYYYMMDD-NN.xml).
-        """
-        target_dates = set()
-        for delta in range((date.today() - since_date).days + 1):
-            d = since_date + timedelta(days=delta)
-            if d.weekday() < 5:  # BOCM no publica los domingos; sábado ocasional
-                target_dates.add(d)
-
-        if not target_dates:
-            return []
-
-        xml_urls = self._discover_xml_urls(target_dates)
-        if not xml_urls:
-            logger.info("BOCM: ninguna URL XML descubierta en el rango")
-            return []
-
         items: list[RawItem] = []
-        for xml_url, target in xml_urls:
+        for delta in range((date.today() - since_date).days + 1):
+            target = since_date + timedelta(days=delta)
+            if target.weekday() == 6:
+                continue  # el BOCM sale de lunes a sábado
             try:
-                items.extend(self._parse_xml(xml_url, target))
+                content = self._fetch_edicion(target)
+                if content is None:
+                    logger.info("BOCM: sin edición para %s", target)
+                    continue
+                items.extend(self._parse_contenido(content, target))
             except Exception as exc:
-                logger.warning("BOCM %s error: %s", xml_url, exc)
-                self.last_errors.append(f"{xml_url}: {exc}")
+                logger.warning("BOCM %s error: %s", target, exc)
+                self.last_errors.append(f"{target}: {exc}")
         return items
 
-    def _discover_xml_urls(
-        self, target_dates: set[date]
-    ) -> list[tuple[str, date]]:
-        """
-        Descubre URLs XML que coincidan con cualquiera de las fechas objetivo.
-
-        El RSS oficial sólo expone enlaces HTML y PDF, no la URL XML directa.
-        Pero el XML vive en la misma ruta que el PDF cambiando la extensión:
-            PDF: .../BOCM-{YYYYMMDD}{NNN}.PDF
-            XML: .../BOCM-{YYYYMMDD}{NNN}.xml
-
-        Estrategia:
-          1. Bajar `boletines.rss` y `sumarios.rss` (entre los dos cubren los
-             últimos ~20 boletines).
-          2. Extraer (fecha, num) de cada referencia BOCM-YYYYMMDDNNN.{PDF,xml}
-             o de los enlaces HTML `/boletin/bocm-YYYYMMDD-N`.
-          3. Construir la URL XML canónica para cada (fecha, num) que caiga
-             dentro del rango objetivo.
-
-        Devuelve lista deduplicada de (url_xml, fecha).
-        """
-        candidates: dict[str, date] = {}
-        seen_keys: set[tuple[date, int]] = set()
-
-        for rss_url in (BOCM_BOLETINES_RSS, BOCM_SUMARIOS_RSS):
-            try:
-                resp = requests.get(
-                    rss_url, headers=self._default_headers(), timeout=15
-                )
-                resp.raise_for_status()
-            except Exception as exc:
-                logger.warning("BOCM RSS %s: %s", rss_url, exc)
-                self.last_errors.append(f"{rss_url}: {exc}")
-                continue
-
-            for m in _BOLETIN_RE.finditer(resp.text):
-                try:
-                    file_date = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
-                except ValueError:
-                    continue
-                num = int(m.group(4))
-                self._maybe_register(file_date, num, target_dates,
-                                     candidates, seen_keys)
-
-            for m in _HTML_LINK_RE.finditer(resp.text):
-                try:
-                    file_date = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
-                except ValueError:
-                    continue
-                num = int(m.group(4))
-                self._maybe_register(file_date, num, target_dates,
-                                     candidates, seen_keys)
-
-        return [(url, d) for url, d in candidates.items()]
-
-    def _maybe_register(
-        self,
-        file_date: date,
-        num: int,
-        target_dates: set[date],
-        candidates: dict[str, date],
-        seen_keys: set[tuple[date, int]],
-    ) -> None:
-        """Si (fecha, num) cae dentro del rango y no estaba ya, construye
-        la URL XML canónica y la registra como candidata."""
-        if file_date not in target_dates:
-            return
-        key = (file_date, num)
-        if key in seen_keys:
-            return
-        seen_keys.add(key)
+    def _fetch_edicion(self, target: date) -> bytes | None:
+        """XML del sumario de `target`, o None si ese día no hubo boletín."""
         url = BOCM_XML_URL.format(
-            year=file_date.year,
-            month=file_date.month,
-            day=file_date.day,
-            num=num,
+            year=target.year, month=target.month, day=target.day, num=1,
         )
-        candidates[url] = file_date
-
-    def _parse_xml(self, xml_url: str, target: date) -> list[RawItem]:
-        resp = requests.get(xml_url, headers=self._default_headers(), timeout=30)
+        resp = con_reintento(lambda: requests.get(
+            url, headers=self._default_headers(), timeout=30,
+        ))
+        if resp.status_code == 404:
+            return None
         resp.raise_for_status()
+        if f"BOCM-{target:%Y%m%d}".encode() not in resp.content[:1000]:
+            raise ValueError("la web devolvió otra cosa en vez del sumario de ese día")
+        return resp.content
+
+    def probe_content_count(self) -> int:
+        """Anuncios de la última edición, pedida por la fecha como en `fetch`.
+
+        Si la web dejara de servirla así, `fetch` diría «sin edición» cada día
+        sin dar error; esto lo saca en el probe. Mira una semana atrás para que
+        un puente no parezca una avería."""
+        for dias in range(8):
+            content = self._fetch_edicion(date.today() - timedelta(days=dias))
+            if content is not None:
+                return sum(1 for _ in ET.fromstring(content).iter("disposicion"))
+        return 0
+
+    def _parse_contenido(self, content: bytes, target: date) -> list[RawItem]:
         try:
-            root = ET.fromstring(resp.content)
+            root = ET.fromstring(content)
         except ET.ParseError as exc:
-            logger.error("BOCM: error parseando XML %s: %s", xml_url, exc)
+            logger.error("BOCM: error parseando el XML de %s: %s", target, exc)
+            self.last_errors.append(f"{target}: XML ilegible ({exc})")
             return []
 
         items: list[RawItem] = []
         seen_ids: set[str] = set()
 
+        abiertos = 0
         for disp in root.iter("disposicion"):
             id_elem = disp.find("identificador")
             if id_elem is None:
@@ -288,10 +197,16 @@ class BOCMSource(Source):
                 is_education_org = any(kw in org_norm for kw in EDUCATION_ORGS)
                 has_trigger = any(kw in titulo_norm for kw in PDF_TRIGGER_WORDS)
                 if is_education_org and has_trigger:
+                    if abiertos:
+                        time.sleep(PAUSA_PDF_S)
+                    abiertos += 1
                     try:
-                        pdf_text = self._extract_pdf_text(url_pdf)
+                        pdf_text = con_reintento(
+                            lambda: self._extract_pdf_text(url_pdf)
+                        )
                     except Exception as exc:
-                        logger.debug("BOCM PDF fetch error %s: %s", url_pdf, exc)
+                        logger.warning("BOCM: PDF sin leer %s: %s", url_pdf, exc)
+                        self.last_errors.append(f"{target}: PDF sin leer {url_pdf}")
 
             combined = f"{titulo} {pdf_text}"
             if not any(kw in normalize(combined) for kw in TITLE_FAST_KEYWORDS):
@@ -318,13 +233,11 @@ class BOCMSource(Source):
                     return org.get("nombre", "")
         return ""
 
-    def _extract_pdf_text(self, pdf_url: str, max_pages: int | None = None) -> str:
-        """Descarga el PDF y extrae texto completo (PDFs individuales son ~200-500KB)."""
-        import pdfplumber
-
-        resp = requests.get(pdf_url, headers=self._default_headers(), timeout=60)
-        resp.raise_for_status()
-        with pdfplumber.open(io.BytesIO(resp.content)) as pdf:
-            pages = pdf.pages if max_pages is None else pdf.pages[:max_pages]
-            text_parts = [t for page in pages if (t := page.extract_text())]
-        return " ".join(text_parts)
+    def _extract_pdf_text(self, pdf_url: str) -> str:
+        """Texto completo del PDF (los de una disposición pesan 200-500 KB)."""
+        return download_and_extract_pdf(
+            pdf_url,
+            headers=self._default_headers(),
+            timeout=30,
+            max_pages=None,
+        )

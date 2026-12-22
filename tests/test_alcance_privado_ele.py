@@ -55,3 +55,12 @@ def test_ofertas_del_perfil_pasan_el_extractor(titulo):
 ])
 def test_ofertas_fuera_del_perfil_no_pasan(titulo):
     assert extract(_raw(titulo)) is None
+
+
+def test_un_colegio_llamado_english_speaking_school_no_tumba_la_oferta():
+    """Caso real de TodoELE (12/2026): Jumeirah English Speaking School, Dubái."""
+    raw = _raw("Teacher of Spanish (with the advantage to also offer French)")
+    raw.text = "Jumeirah English Speaking School (JESS), Dubai. Spanish teacher."
+    assert extract(raw) is not None
+    raw.text = "Native English speaking teacher. Spanish an advantage."
+    assert extract(raw) is None
