@@ -519,6 +519,29 @@ PERFIL_DOCENCIA = Profile(
         ("Concurso de traslados estatal",
          r"traslados de ambito estatal|concurso de traslados de los cuerpos"),
     ),
+    # Panel (spec 005 del núcleo): solo lo propio de este bot.
+    panel={
+        "nombre": "vigía-docencia",
+        "errata": "vigía-docente",
+        "queda": "vigía-doce",
+        "modelo": "claude-haiku-5-5",
+        "tipos": {"oposicion": "Oposiciones", "bolsa": "Interinos",
+                  "interinaje": "Interinos", "concurso_traslados": "Traslados",
+                  "privada": "Colegios", "ele": "Español", "lectorado": "Español",
+                  "auxiliar": "Español"},
+        "tipo_defecto": "Otros",
+        "pregunta": "¿Dónde buscas?",
+        "opciones": (("madrid", "Madrid"), ("espana", "Resto de España"),
+                     ("fuera", "Otros países"), ("online", "Online")),
+        "guia_encaje": (
+            "Dónde se trabaja: «madrid» (Comunidad de Madrid), «espana» (otra "
+            "provincia española), «fuera» (otro país), «online» (a distancia). "
+            "Pon «online» junto a la otra si se puede desde casa. Un concurso de "
+            "ámbito estatal lleva «madrid» y «espana». Si no consta, lista vacía"),
+        "portales": ("todoele", "tes"),
+        "juntar_pagina": ("novedades_rrhh",),
+        "sin_cierre": (r"listas extraordinarias de interinos permanentemente abiertas",),
+    },
     sources_enabled=("boe", "bocm", "profesoresdeele", "todoele", "colegios_es",
                      "novedades_rrhh", "sap_successfactors",
                      "teamtailor", "tes", "cervantes"),

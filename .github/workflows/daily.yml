@@ -17,6 +17,10 @@ on:
         description: 'Dry-run (solo imprime, no notifica)'
         type: boolean
         default: false
+      panel:
+        description: 'Solo republicar el panel (ni busca ni avisa)'
+        type: boolean
+        default: false
 
 # Dos dailies a la vez avisarían dos veces de lo mismo y se pisarían la BD:
 # el segundo espera a que acabe el primero.
@@ -94,20 +98,32 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
+          if [ "${{ github.event.inputs.panel }}" = "true" ]; then
+            ARGS="--panel"
+          fi
           python -m vigia_docencia $ARGS
 
       - name: Probe de salud de fuentes
-        if: always()
+        if: always() && github.event.inputs.panel != 'true'
         continue-on-error: true
         run: python -m vigia_docencia --probe
 
       - name: Alerta de salud (GitHub issue)
         # Abre/actualiza/cierra una issue con las fuentes en 'error' del probe.
-        if: always()
+        if: always() && github.event.inputs.panel != 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m vigia_docencia --health-issue
+
+      - name: Añadir el panel del núcleo
+        # El panel es el mismo en todos los bots y vive en vigia-core
+        # (vigia/panel/). Si fallara, se queda publicado el que ya había.
+        # Fuera del repo: dentro, el `git add -A` de la publicación lo metería
+        # en gh-pages y el siguiente checkout chocaría con él.
+        if: always()
+        continue-on-error: true
+        run: python -m vigia.publicar_panel /tmp/panel-nucleo
 
       - name: Guardar BD de estado
         if: always()
@@ -177,6 +193,7 @@ jobs:
           if [ "$HAS_WEB" = "1" ]; then
             cp /tmp/dashboard-web/* . 2>/dev/null || true
           fi
+          cp /tmp/panel-nucleo/* . 2>/dev/null || true
 
           touch .nojekyll
 

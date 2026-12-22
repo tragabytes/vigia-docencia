@@ -2,6 +2,14 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**22/12/2026, noche: panel nuevo para el móvil y núcleo v0.22.0** (spec 005 y D109-D119 del núcleo). La portada enseña convocatorias y ofertas, no avisos sueltos: qué se puede pedir, cuánto queda y qué ha cambiado desde la última visita. La misma oferta en TodoELE y TES sale una vez.
+- **Es el mismo código en los dos bots** y vive en el núcleo (`vigia/panel/`): un arreglo se hace allí, una vez. Lo propio de este bot (nombre, tipos y la pregunta de «¿Cuál me encaja?») está en `panel` de su perfil.
+- **El panel de antes sigue entero** en [`clasico.html`](https://tragabytes.github.io/vigia-docencia/clasico.html) (`web/` de este repo) y al final de la Lista hay un enlace.
+- **Republicarlo sin buscar ni avisar**: Actions → daily → Run workflow → «Solo republicar el panel».
+- **Volver al de antes**: en `web/`, renombrar `clasico.html` a `index.html` y quitar del `daily.yml` el paso «Añadir el panel del núcleo».
+- Los avisos de Telegram llevan un enlace más, «Ver en el panel», a su convocatoria.
+- **Por comprobar** en el daily del 23/12: `Panel exportado: N procesos vivos` en el log y que los enlaces «Ver en el panel» abren la suya.
+
 **22/12/2026, tarde: menos ruido** (Laureano; D103-D104 del núcleo), con el núcleo v0.21.0.
 - **Traslados**: solo el concurso de la Comunidad de Madrid y los del Ministerio. El 4/11 llegaron 13 de otras comunidades.
 - **Listados de nuevos interinos** (Novedades de RRHH): la fuente abre sus PDF y le dice a la IA qué especialidades traen; sin Geografía e Historia (590005) ni Español para Extranjeros (592006), no se avisa. En las 7 resoluciones del 28/9 al 24/11 no salió ninguna de las dos.
