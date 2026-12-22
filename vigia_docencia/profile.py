@@ -111,7 +111,9 @@ _FALSE_POSITIVE_PATTERNS = [
     # puestos con PARTE de las clases en inglés valen: ya no se descartan
     # "bilingüe … inglés" ni "clases en inglés"; decide el enricher. Los de
     # currículo británico no llegan a pasar (títulos en inglés sin "Spanish").
-    r"english\s+(?:teacher|speaking)",
+    # «English Speaking School» es el nombre de un colegio, no el puesto: tumbó
+    # un «Teacher of Spanish» del Jumeirah English Speaking School (Dubái, 12/2026).
+    r"english\s+(?:teacher|speaking(?!\s+school))",
     # Universidad: PDI, ayudante doctor, profesor contratado, titular
     r"profesor(?:a|es)?\s+(?:ayudante|contratado|titular|asociado|colaborador|emerito)",
     r"\bpdi\b",
@@ -500,6 +502,21 @@ PERFIL_DOCENCIA = Profile(
     enricher_snippet_keywords_low=tuple(_ENRICHER_SNIPPET_KEYWORDS_LOW),
     enricher_allowed_fetch_hosts=_ENRICHER_ALLOWED_FETCH_HOSTS,
     diff_system_prompt=_DIFF_SYSTEM_PROMPT,
+    # Spec 004 de vigia-core, apagado: lo enciende Laureano. `matching_amplio`
+    # NO conviene aquí: en el BOE de fin de nov.-dic. 2026 pasaba de 32 a 64
+    # avisos y los 32 de más eran plazas universitarias y convenios.
+    mensaje_claro=False,
+    nombres_fuente={
+        "boe": "BOE", "bocm": "BOCM", "profesoresdeele": "ProfesoresdeELE",
+        "todoele": "TodoELE", "colegios_es": "Colegios.es", "tes": "TES",
+        "novedades_rrhh": "Novedades de RRHH de la Comunidad",
+        "sap_successfactors": "Portal del colegio", "teamtailor": "Portal del colegio",
+        "cervantes": "Instituto Cervantes",
+    },
+    mismo_proceso=(
+        ("Concurso de traslados estatal",
+         r"traslados de ambito estatal|concurso de traslados de los cuerpos"),
+    ),
     sources_enabled=("boe", "bocm", "profesoresdeele", "todoele", "colegios_es",
                      "novedades_rrhh", "sap_successfactors",
                      "teamtailor", "tes", "cervantes"),
