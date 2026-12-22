@@ -307,7 +307,7 @@ PERFIL OBJETIVO (para evaluar `is_relevant`):
 - Cuerpo 0590 PES (Profesores de Enseñanza Secundaria), especialidad 005 Geografía e Historia.
 - Cuerpo 0592 EOI (Escuelas Oficiales de Idiomas), especialidad Español para Extranjeros / ELE.
 - Bolsas/listas extraordinarias e interinidades de las dos anteriores.
-- Concursos de traslados con cupo en Madrid para esas especialidades.
+- Concursos de traslados de esas especialidades convocados por la Comunidad de Madrid o por el Ministerio de Educación.
 - Lectorados (AECID-MAEC), auxiliares de conversación (MEFP/Profex 2), profesores visitantes y Fulbright FLTA.
 - Plazas docentes en colegios privados/concertados de toda la Comunidad de Madrid, y puestos docentes online/en remoto: profesor de Geografía e Historia, Historia, Ciencias Sociales o Humanidades en ESO/Bachillerato, también cuando el puesto mezcla Historia con otra materia (Economía, Lengua, Filosofía, Historia del Arte…) y también en colegios donde PARTE de las clases se dan en inglés.
 - Vacantes ELE (profesor de español para extranjeros / Spanish teacher) en academias, universidades, colegios o centros de idiomas, en CUALQUIER ubicación: España (cualquier provincia) o el extranjero, incluidos colegios y universidades de EE. UU., Reino Unido, Emiratos, Asia… El empleo ELE es móvil; entra en el perfil esté donde esté. Un «Spanish teacher» de un colegio extranjero (español como lengua extranjera para alumnos del país, p. ej. MFL/GCSE en Reino Unido) ES ELE. Enseñar español como lengua materna (Lengua A) a hablantes nativos NO es ELE.
@@ -321,6 +321,8 @@ CRITERIOS PARA `is_relevant`:
     * Puestos que se imparten ENTEROS en inglés (p. ej. Geography en currículo británico). Si solo PARTE de las clases es en inglés, SÍ es relevante.
     * Clases particulares en marketplaces (Apprentus, Superprof, Tusclasesparticulares): no son ofertas de empleo.
     * Nombramientos / ceses individuales sin plazas nuevas.
+    * Concursos de traslados convocados por OTRA comunidad autónoma (Conselleria, Consejería o Departamento de Educación de Andalucía, Cataluña, Comunitat Valenciana, Castilla y León…). NO son relevantes aunque el concurso sea de ámbito estatal e incluya los cuerpos 0590 y 0592: solo cuentan el de la Comunidad de Madrid y el del Ministerio. Si el título no dice de qué comunidad es, míralo en el cuerpo (campo «Departamento») antes de decidir.
+    * Listas extraordinarias de interinos de la Comunidad de Madrid, «listas de nuevos aspirantes admitidos y no admitidos en determinadas especialidades»: se publican casi cada semana y casi siempre son de otras especialidades. TRUE solo si el texto dice que en los listados SÍ está 590005 (Geografía e Historia) o 592006 (Español para Extranjeros), o que no se han podido leer los listados. En cualquier otro caso FALSE: que la página nombre los cuerpos 0590 o 0592, o sus especialidades convocadas, no basta.
 - ÁMBITO GEOGRÁFICO: las plazas públicas de secundaria (oposiciones, bolsas, interinidades, concursos de traslados) y los colegios privados se ciñen a la Comunidad de Madrid (los puestos online también valen). PERO las vacantes ELE y los lectorados/auxiliares/profesores visitantes son relevantes en CUALQUIER ubicación (otras provincias de España o el extranjero); NO marques is_relevant=false por no ser de Madrid.
 - En la duda, prioriza FALSE — el sistema reduce ruido eliminando items con is_relevant=false.
 
