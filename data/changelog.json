@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-22",
+    "commit": "f355be9",
+    "kind": "fix",
+    "scope": "bocm",
+    "title": "leer cada edición por su fecha, sin depender del RSS",
+    "body": "El boletín del viernes 11/12 no se leyó nunca porque falló el feed que daba la"
+  },
+  {
     "date": "2026-12-21",
     "commit": "247a3f6",
     "kind": "feat",
@@ -22,13 +30,5 @@
     "scope": "",
     "title": "el daily no corre dos veces a la vez; lo lanzará un servicio externo",
     "body": "GitHub arrancaba el horario con 7-13 h de retraso (oct-dic 2026). Un"
-  },
-  {
-    "date": "2026-12-19",
-    "commit": "ae45fa9",
-    "kind": "fix",
-    "scope": "",
-    "title": "TES se lee desde su mapa de ofertas y un mapa vacío es error",
-    "body": "Desde el 19/11 TES contesta a cualquier petición automática con una"
   }
 ]

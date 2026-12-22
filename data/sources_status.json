@@ -5,35 +5,44 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
-    "total_hits": 80
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
+    "total_hits": 81
   },
   {
     "name": "boe",
     "url": "https://boe.es/datosabiertos/",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
-    "total_hits": 366
+    "status": "error",
+    "code": null,
+    "detail": "HTTPSConnectionPool(host='boe.es', port=443): Max retries exceeded with url: /datosabiertos/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='boe.es', port=443) at 0x7f892251d390>, 'Connection to boe.es timed out. (connect timeout=10)'))",
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
+    "total_hits": 366,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-22",
+    "ultimo_error": "2026-12-19: HTTPSConnectionPool(host='boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261219 (Caused by ConnectTimeoutError(<HTTPSConnection(host='boe.es', port=443) at 0x7fcd503b6650>, 'Connection to boe.es timed out. (connect timeout=45)'))"
   },
   {
     "name": "cervantes",
     "url": "https://cervantes.sede.gob.es/es/procedimientos",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
-    "total_hits": 0
+    "status": "error",
+    "code": null,
+    "detail": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
+    "total_hits": 0,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-22",
+    "ultimo_error": "https://cervantes.sede.gob.es/procedimiento/portada?idProc=100809: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
   },
   {
     "name": "colegios_es",
     "url": "https://colegios.es/empleoprofesores/feed/",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
-    "total_hits": 6
+    "status": "error",
+    "code": null,
+    "detail": "HTTPSConnectionPool(host='colegios.es', port=443): Max retries exceeded with url: /empleoprofesores/feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='colegios.es', port=443) at 0x7f8922530090>, 'Connection to colegios.es timed out. (connect timeout=10)'))",
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
+    "total_hits": 6,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-22",
+    "ultimo_error": "página 1: HTTPSConnectionPool(host='colegios.es', port=443): Max retries exceeded with url: /empleoprofesores/feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='colegios.es', port=443) at 0x7fcd3f3476d0>, 'Connection to colegios.es timed out. (connect timeout=30)'))"
   },
   {
     "name": "novedades_rrhh",
@@ -41,7 +50,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
     "total_hits": 39
   },
   {
@@ -50,7 +59,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
     "total_hits": 8
   },
   {
@@ -59,8 +68,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
-    "total_hits": 2
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
+    "total_hits": 5
   },
   {
     "name": "teamtailor",
@@ -68,7 +77,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
     "total_hits": 1
   },
   {
@@ -77,8 +86,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
-    "total_hits": 166
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
+    "total_hits": 167
   },
   {
     "name": "todoele",
@@ -86,7 +95,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
     "total_hits": 200
   },
   {
@@ -95,7 +104,7 @@
     "status": "unknown",
     "code": null,
     "detail": "sin probe en este run",
-    "last_probe_at": "2026-12-21T17:22:58.401944+00:00",
+    "last_probe_at": "2026-12-22T08:15:06.518602+00:00",
     "total_hits": 1
   }
 ]
