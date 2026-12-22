@@ -38,6 +38,31 @@ _URL_RE = re.compile(
 _ID_FINAL_RE = re.compile(r"-\d+$")
 _TITULO_RE = re.compile(r"spanish|espanol")
 
+# Ofertas del 19/11 al 18/12/2026 que nunca se avisaron (la fuente estaba rota) y
+# cierran en enero: Laureano pidió mandarlas (22/12/2026). Salen aunque sean
+# antiguas, una sola vez, con el plazo leído a mano en su página. Quitar en
+# febrero de 2027.
+RESCATE = {
+    "2365935": ("02/01/2027", "GEMS Metropole School (Emiratos)"),
+    "2362420": ("02/01/2027", "The English College Dubai (Emiratos)"),
+    "2365908": ("04/01/2027", "Maida Vale School (Londres)"),
+    "2368597": ("07/01/2027", "Budapest British International School (Hungría)"),
+    "2365031": ("07/01/2027", "The British School Yangon (Myanmar)"),
+    "2365687": ("08/01/2027", "Raffles American School (Malasia)"),
+    "2366969": ("09/01/2027", "Rushmore American School (Sharjah, Emiratos)"),
+    "2365505": ("10/01/2027", "Sandhill View Academy (Sunderland, Reino Unido)"),
+    "2368287": ("14/01/2027", "Cardinal Heenan Catholic High School (Liverpool, Reino Unido)"),
+    "2365444": ("15/01/2027", "Roedean School (Brighton, Reino Unido)"),
+    "2363654": ("15/01/2027", "Nicholas Chamberlaine School (Warwickshire, Reino Unido)"),
+    "2368359": ("15/01/2027", "Nicholas Chamberlaine School (Warwickshire, Reino Unido)"),
+    "2368420": ("18/01/2027", "Ardingly College (West Sussex, Reino Unido)"),
+    "2368464": ("23/01/2027", "Benjamin Franklin International School (Barcelona)"),
+    "2349895": ("30/01/2027", "Aldar Education (Emiratos)"),
+    "2346572": ("30/01/2027", "German Swiss International School (Hong Kong)"),
+    "2367765": ("31/01/2027", "Duke of Kent School (Surrey, Reino Unido)"),
+    "2368456": ("31/01/2027", "Island Academy (Antigua y Barbuda)"),
+}
+
 
 class TesSource(Source):
     name = "tes"
@@ -80,7 +105,8 @@ class TesSource(Source):
             if not palabras or not _TITULO_RE.search(normalize(palabras)):
                 continue
             pub = _fecha(lastmod)
-            if since_date is not None and pub < since_date:
+            rescate = RESCATE.get(slug.rsplit("-", 1)[-1])
+            if since_date is not None and pub < since_date and not rescate:
                 continue
             out.append(RawItem(
                 source=self.name,
@@ -91,6 +117,8 @@ class TesSource(Source):
                     "Oferta de profesor de español (Spanish teacher) en TES. "
                     "Solo se conocen el título y el enlace: TES no deja leer "
                     "la página de la oferta de forma automática."
+                    + (f" Plazo de solicitud: hasta el {rescate[0]}. "
+                       f"Centro: {rescate[1]}." if rescate else "")
                 ),
             ))
         return out

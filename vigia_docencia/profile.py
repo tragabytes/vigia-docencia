@@ -502,10 +502,10 @@ PERFIL_DOCENCIA = Profile(
     enricher_snippet_keywords_low=tuple(_ENRICHER_SNIPPET_KEYWORDS_LOW),
     enricher_allowed_fetch_hosts=_ENRICHER_ALLOWED_FETCH_HOSTS,
     diff_system_prompt=_DIFF_SYSTEM_PROMPT,
-    # Spec 004 de vigia-core, apagado: lo enciende Laureano. `matching_amplio`
+    # Spec 004 de vigia-core, encendido por Laureano el 22/12/2026. `matching_amplio`
     # NO conviene aquí: en el BOE de fin de nov.-dic. 2026 pasaba de 32 a 64
     # avisos y los 32 de más eran plazas universitarias y convenios.
-    mensaje_claro=False,
+    mensaje_claro=True,
     nombres_fuente={
         "boe": "BOE", "bocm": "BOCM", "profesoresdeele": "ProfesoresdeELE",
         "todoele": "TodoELE", "colegios_es": "Colegios.es", "tes": "TES",
