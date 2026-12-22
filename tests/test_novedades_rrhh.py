@@ -66,3 +66,69 @@ def test_probe_da_cero_si_cambia_la_estructura():
     resp.raise_for_status = lambda: None
     with patch("vigia.sources.base.requests.get", return_value=resp):
         assert NovedadesRRHHSource().probe_content_count() == 0
+
+
+# --- listados de nuevos aspirantes: la especialidad va dentro de los PDF ----
+
+# Casi cada semana llegaba un aviso «relevancia probable, sin confirmar» de unos
+# listados sin ninguna de las dos especialidades: la IA recibe la página sin los
+# enlaces y no podía abrirlos. Enlaces y nombres reales del 22/12/2026.
+_LISTAS = """
+<h3>Resolución de 24 de noviembre de 2026</h3>
+<a href="https://sede/res24.pdf">Resolución de 24 de noviembre de 2026</a>
+<a href="https://sede/adm24.pdf">admitidos</a><a href="https://sede/no24.pdf">no admitidos</a>
+<a href="https://sede/con24.pdf">admitidos condicionalmente</a>
+<a href="https://sede/res16.pdf">Resolución de 16 de noviembre de 2026</a>
+<a href="https://sede/adm16.pdf">admitidos</a>
+<a href="https://sede/res13.pdf">Resolución de 13 de julio de 2026</a>
+<a href="https://sede/mer.pdf">méritos de admitidos</a>""".encode("utf-8")
+
+
+def _listado(fecha, especialidades):
+    """Pasa `fetch` con esos PDF; devuelve (texto del item, PDF pedidos, errores)."""
+    pagina = ("<div class='text-editor--content'>" + _P.format(
+        f=fecha, h="/educacion/listas#listados",
+        t="Listas extraordinarias de interinos permanentemente abiertas. Listas de "
+          "nuevos aspirantes admitidos y no admitidos en determinadas especialidades.",
+    ) + "</div>").encode("utf-8")
+    pedidos = []
+
+    def _get(url, **kw):
+        if url.startswith("https://sede/"):
+            pedidos.append(url)
+            return MagicMock(content=url.encode())
+        return MagicMock(content=_LISTAS if "#listados" in url else pagina)
+
+    def _pdf(contenido):
+        return "".join(f"Cuerpo: 590\nEspecialidad: {e}\nDNI\n" for e in especialidades)
+
+    src = NovedadesRRHHSource()
+    with patch("vigia_docencia.sources.novedades_rrhh.requests.get", side_effect=_get), \
+         patch("vigia_docencia.sources.novedades_rrhh.extract_pdf_text", side_effect=_pdf):
+        (item,) = src.fetch(date(2026, 11, 1))
+    return item.text, pedidos, src.last_errors
+
+
+def test_dice_que_no_estan_y_lee_solo_los_pdf_de_esa_resolucion():
+    texto, pedidos, errores = _listado(
+        "24/11/2026", ["590006 - MATEMÁTICAS", "592011 - INGLÉS"])
+    assert "(590005) NO está" in texto and "(592006) NO está" in texto
+    assert "590006 MATEMÁTICAS" in texto
+    assert pedidos == [f"https://sede/{p}24.pdf" for p in ("adm", "no", "con")]
+    assert errores == []
+    # La novedad del 17/11 anunciaba la resolución del 16, no la última.
+    assert _listado("17/11/2026", ["590006 - MATEMÁTICAS"])[1] == ["https://sede/adm16.pdf"]
+
+
+def test_dice_que_si_esta_tambien_en_la_version_bilingue():
+    texto, _, _ = _listado("24/11/2026", ["592006 - ESPAÑOL PARA EXTRANJEROS"])
+    assert "(592006) SÍ está" in texto and "(590005) NO está" in texto
+    texto, _, _ = _listado("24/11/2026", ["590899 - GEOGRAFÍA E HISTORIA/INGLÉS"])
+    assert "(590005) SÍ está" in texto
+
+
+def test_si_no_se_pueden_leer_lo_dice_en_vez_de_descartar():
+    for fecha, especialidades in (("24/11/2026", []), ("10/12/2026", ["590006 - X"])):
+        texto, _, errores = _listado(fecha, especialidades)
+        assert "NO SE HAN PODIDO LEER" in texto
+        assert "NO está" not in texto and errores

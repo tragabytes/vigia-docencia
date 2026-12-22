@@ -2,10 +2,15 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**22/12/2026, tarde: menos ruido** (Laureano; D103-D104 del núcleo), con el núcleo v0.21.0.
+- **Traslados**: solo el concurso de la Comunidad de Madrid y los del Ministerio. El 4/11 llegaron 13 de otras comunidades.
+- **Listados de nuevos interinos** (Novedades de RRHH): la fuente abre sus PDF y le dice a la IA qué especialidades traen; sin Geografía e Historia (590005) ni Español para Extranjeros (592006), no se avisa. En las 7 resoluciones del 28/9 al 24/11 no salió ninguna de las dos.
+- **Por comprobar** en la próxima publicación de listados: `listado del … con N especialidades` en el log. Si dice `listado sin leer`, avisa igualmente y hay que mirar la página.
+
 **22/12/2026: núcleo v0.20.0 y mensaje claro encendido** (Laureano; D94-D97 del núcleo). Los avisos salen con el título legible, un solo bloque por proceso y el plazo arriba. Además:
 - **18 ofertas de TES que cierran en enero** y nunca se avisaron (la fuente estuvo rota del 19/11 al 18/12) salen una vez, con su plazo: lista `RESCATE` en `vigia_docencia/sources/tes.py`. **Quitarla en febrero de 2027.**
 - **Por comprobar** en el daily del 23/12: esas 18, el formato nuevo y que el BOE se lea (el 22/12 no conectó).
-- **Para otra sesión**: el prompt (traslados de otras comunidades y avisos dudosos de Novedades de RRHH), propuesta 6 de `specs/004-revision-nocturna/ejemplos.md` del núcleo. InfoJobs sigue pendiente.
+- InfoJobs sigue pendiente.
 - El hermano de Laureano ya sabe lo de los profesores visitantes (28/12) y lo de Dubái (3/1).
 
 **Noche del 21 al 22/12/2026: revisión nocturna** (spec 004 y D78-D91 de vigia-core; qué decide Laureano, arriba de su `DECISIONES.md`). Con el núcleo v0.19.0:
