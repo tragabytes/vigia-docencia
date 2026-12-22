@@ -12,7 +12,7 @@ Bot de empleo **docente** sobre vigia: secundaria de **Geografía e Historia** y
 | `requirements.txt` | La versión del núcleo que usa este bot |
 | `vigia_docencia/profile.py` | El perfil: patrones, prompts, fuentes activas |
 | `vigia_docencia/sources/` | Fuentes propias: `bocm` (RSS; sustituye a la del núcleo) y `profesoresdeele` (RSS de ofertas ELE) |
-| `web/` | El dashboard (copia del de vigia-enfermeria: un arreglo allí suele tocar aquí) |
+| `web/` | El panel **de antes** (`clasico.html`). El de portada vive en el núcleo, `vigia/panel/`, y es el mismo en los dos bots |
 | `tests/` | Tests del perfil y de las fuentes propias |
 | [`historico/`](historico/) | El ROADMAP hasta octubre de 2026 |
 
