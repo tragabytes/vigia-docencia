@@ -83,3 +83,15 @@ def test_probe_cuenta_las_ofertas_del_mapa():
         assert TesSource().probe_content_count() == 4
     with patch.object(tes.requests, "get", return_value=_respuesta(RETO_ANTIROBOTS)):
         assert TesSource().probe_content_count() == 0
+
+
+def test_las_18_ofertas_rescatadas_salen_aunque_sean_antiguas_y_con_su_plazo():
+    """Se publicaron del 19/11 al 18/12/2026, con la fuente rota, y cierran en
+    enero. Laureano, 22/12/2026."""
+    assert len(tes.RESCATE) == 18
+    assert all(plazo.endswith("/01/2027") for plazo, _ in tes.RESCATE.values())
+    mapa = _url("spanish-teacher-myanmar-2365031", "2026-12-02") + _url(
+        "dp-myp-spanish-teacher-singapore-2362144", "2026-11-20")
+    (item,) = TesSource()._parse(mapa, date(2026, 12, 21))
+    assert "hasta el 07/01/2027" in item.text and "Yangon" in item.text
+    assert extract(item) is not None
