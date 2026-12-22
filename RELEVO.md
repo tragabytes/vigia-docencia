@@ -2,7 +2,7 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
-**22/12/2026, tarde: menos ruido** (Laureano; D103-D104 del núcleo). En la rama `claude/wizardly-meitner-eo78b5`; se fusiona después del daily del 23/12, con `requirements.txt` en v0.21.0.
+**22/12/2026, tarde: menos ruido** (Laureano; D103-D104 del núcleo), con el núcleo v0.21.0.
 - **Traslados**: solo el concurso de la Comunidad de Madrid y los del Ministerio. El 4/11 llegaron 13 de otras comunidades.
 - **Listados de nuevos interinos** (Novedades de RRHH): la fuente abre sus PDF y le dice a la IA qué especialidades traen; sin Geografía e Historia (590005) ni Español para Extranjeros (592006), no se avisa. En las 7 resoluciones del 28/9 al 24/11 no salió ninguna de las dos.
 - **Por comprobar** en la próxima publicación de listados: `listado del … con N especialidades` en el log. Si dice `listado sin leer`, avisa igualmente y hay que mirar la página.
