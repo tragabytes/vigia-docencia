@@ -94,4 +94,5 @@ def test_las_18_ofertas_rescatadas_salen_aunque_sean_antiguas_y_con_su_plazo():
         "dp-myp-spanish-teacher-singapore-2362144", "2026-11-20")
     (item,) = TesSource()._parse(mapa, date(2026, 12, 21))
     assert "hasta el 07/01/2027" in item.text and "Yangon" in item.text
+    assert item.extra["volver_a_resumir"] == tes.RESUMIR_OTRA_VEZ
     assert extract(item) is not None
