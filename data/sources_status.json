@@ -5,7 +5,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
     "total_hits": 81,
     "leida_hoy": true
   },
@@ -15,18 +15,21 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
     "total_hits": 367,
     "leida_hoy": true
   },
   {
     "name": "cervantes",
     "url": "https://cervantes.sede.gob.es/es/procedimientos",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
-    "total_hits": 0
+    "status": "error",
+    "code": null,
+    "detail": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
+    "total_hits": 0,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-23",
+    "ultimo_error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
   },
   {
     "name": "colegios_es",
@@ -34,7 +37,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
     "total_hits": 6
   },
   {
@@ -43,8 +46,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
-    "total_hits": 41,
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
+    "total_hits": 42,
     "leida_hoy": true
   },
   {
@@ -53,7 +56,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
     "total_hits": 8
   },
   {
@@ -62,7 +65,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
     "total_hits": 5,
     "leida_hoy": true
   },
@@ -72,7 +75,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
     "total_hits": 1
   },
   {
@@ -81,8 +84,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
-    "total_hits": 185,
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
+    "total_hits": 186,
     "leida_hoy": true
   },
   {
@@ -91,8 +94,9 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
-    "total_hits": 200
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
+    "total_hits": 230,
+    "leida_hoy": true
   },
   {
     "name": "workday",
@@ -100,7 +104,7 @@
     "status": "unknown",
     "code": null,
     "detail": "sin probe en este run",
-    "last_probe_at": "2026-12-22T15:23:27.837863+00:00",
+    "last_probe_at": "2026-12-23T08:24:04.786319+00:00",
     "total_hits": 1
   }
 ]

@@ -69,8 +69,8 @@
     "desc": "Ministerio de Educación, Formación Profesional y Deportes (MEFD)",
     "hits": 13,
     "active": true,
-    "nearest_deadline": null,
-    "days_until": null,
+    "nearest_deadline": "2027-01-22",
+    "days_until": 30,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -96,7 +96,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 9,
+    "days_until": 8,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -148,7 +148,7 @@
     "hits": 50,
     "active": true,
     "nearest_deadline": "2026-12-29",
-    "days_until": 7,
+    "days_until": 6,
     "urgent": true,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -259,7 +259,7 @@
     "hits": 9,
     "active": true,
     "nearest_deadline": "2027-02-01",
-    "days_until": 41,
+    "days_until": 40,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -331,7 +331,7 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2026-12-26",
-    "days_until": 4,
+    "days_until": 3,
     "urgent": true,
     "latest_phase": "otro",
     "item_ids": [
