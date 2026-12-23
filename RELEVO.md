@@ -2,6 +2,10 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**23/12/2026, tarde: núcleo v0.24.0** (spec 006, fase 1; D123-D129 del núcleo): cada aviso, recordatorio y ficha del panel empieza diciendo si puede apuntarse: 🟢 puedes, 🟡 no lo sé seguro, ⚪️ ya no. Lo que ya estaba cerrado al verlo va en una línea al final.
+- Las ofertas nuevas de **TES** salen en 🟡: su web contesta con un error y solo se conoce el título. Contarlo al decidir en enero si se queda.
+- **Por comprobar** el 24/12: que los avisos empiezan por su color. Los profesores visitantes salen hasta el 24/12 (calculado) y la fecha buena es el **28/12 a las 15:00**: desde el 25 tiene que decir «No lo sé seguro», no «Ya no».
+
 **23/12/2026: núcleo v0.23.0** (D121-D122 del núcleo). Daily del 23/12 leído: 26 avisos y ningún error. Las 18 ofertas de TES rescatadas se habían quedado sin plazo, porque llegaron con la API sin saldo; el siguiente daily las resume otra vez, sin avisar.
 - **Por comprobar** el 24/12: 18 líneas `Se vuelve a resumir` y el plazo de esas ofertas en el panel.
 - **En febrero**: quitar `RESCATE` y `RESUMIR_OTRA_VEZ` de `tes.py`.
