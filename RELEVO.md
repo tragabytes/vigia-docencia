@@ -12,8 +12,8 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 - **Republicarlo sin buscar ni avisar**: Actions → daily → Run workflow → «Solo republicar el panel».
 - **Volver al de antes**: en `web/`, renombrar `clasico.html` a `index.html` y quitar del `daily.yml` el paso «Añadir el panel del núcleo».
 - Los avisos de Telegram llevan un enlace más, «Ver en el panel», a su convocatoria.
-- **La API de Claude estuvo sin saldo la tarde del 22/12** y ya funciona. El daily de esa tarde avisó sin resumen ni filtro; en el del 23/12, comprobar que esos avisos se resumen en el panel (detalle en el relevo del núcleo).
-- **Por comprobar** en el daily del 23/12: `Panel exportado: N procesos vivos` en el log y que los enlaces «Ver en el panel» abren la suya.
+- **La API de Claude estuvo sin saldo la tarde del 22/12** y ya funciona. El daily de esa tarde avisó sin resumen ni filtro; en el del 23/12 se resumieron 20 de los 21 (detalle en el relevo del núcleo).
+- **Comprobado** en el daily del 23/12: 127 procesos vivos y 40 fichas escritas; quedan 4 para el siguiente. Falta que Laureano vea que «Ver en el panel» abre la convocatoria correcta.
 
 **22/12/2026, tarde: menos ruido** (Laureano; D103-D104 del núcleo), con el núcleo v0.21.0.
 - **Traslados**: solo el concurso de la Comunidad de Madrid y los del Ministerio. El 4/11 llegaron 13 de otras comunidades.
@@ -22,7 +22,7 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 
 **22/12/2026: núcleo v0.20.0 y mensaje claro encendido** (Laureano; D94-D97 del núcleo). Los avisos salen con el título legible, un solo bloque por proceso y el plazo arriba. Además:
 - **18 ofertas de TES que cierran en enero** y nunca se avisaron (la fuente estuvo rota del 19/11 al 18/12) salen una vez, con su plazo: lista `RESCATE` en `vigia_docencia/sources/tes.py`. **Quitarla en febrero de 2027.**
-- **Por comprobar** en el daily del 23/12: esas 18, el formato nuevo y que el BOE se lea (el 22/12 no conectó).
+- **Comprobado** el 23/12: el formato nuevo llega bien y el BOE se leyó. Las 18 llegaron sin plazo; arreglado en la v0.23.0.
 - InfoJobs sigue pendiente.
 - El hermano de Laureano ya sabe lo de los profesores visitantes (28/12) y lo de Dubái (3/1).
 
