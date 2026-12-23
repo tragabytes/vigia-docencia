@@ -2,6 +2,10 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**23/12/2026: núcleo v0.23.0** (D121-D122 del núcleo). Daily del 23/12 leído: 26 avisos y ningún error. Las 18 ofertas de TES rescatadas se habían quedado sin plazo, porque llegaron con la API sin saldo; el siguiente daily las resume otra vez, sin avisar.
+- **Por comprobar** el 24/12: 18 líneas `Se vuelve a resumir` y el plazo de esas ofertas en el panel.
+- **En febrero**: quitar `RESCATE` y `RESUMIR_OTRA_VEZ` de `tes.py`.
+
 **22/12/2026, noche: panel nuevo para el móvil y núcleo v0.22.3** (spec 005 y D109-D120 del núcleo). La portada enseña convocatorias y ofertas, no avisos sueltos: qué se puede pedir, cuánto queda y qué ha cambiado desde la última visita. La misma oferta en TodoELE y TES sale una vez.
 - **Es el mismo código en los dos bots** y vive en el núcleo (`vigia/panel/`): un arreglo se hace allí, una vez. Lo propio de este bot (nombre, tipos y la pregunta de «¿Cuál me encaja?») está en `panel` de su perfil.
 - **El panel de antes sigue entero** en [`clasico.html`](https://tragabytes.github.io/vigia-docencia/clasico.html) (`web/` de este repo) y al final de la Lista hay un enlace.

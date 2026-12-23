@@ -42,6 +42,9 @@ _TITULO_RE = re.compile(r"spanish|espanol")
 # cierran en enero: Laureano pidió mandarlas (22/12/2026). Salen aunque sean
 # antiguas, una sola vez, con el plazo leído a mano en su página. Quitar en
 # febrero de 2027.
+# Llegaron el 22/12 con la API sin saldo y se resumieron sin su plazo: el núcleo
+# las resume otra vez, sin avisar, si su resumen es de antes de esta hora (UTC).
+RESUMIR_OTRA_VEZ = "2026-12-23T12:00"
 RESCATE = {
     "2365935": ("02/01/2027", "GEMS Metropole School (Emiratos)"),
     "2362420": ("02/01/2027", "The English College Dubai (Emiratos)"),
@@ -120,6 +123,7 @@ class TesSource(Source):
                     + (f" Plazo de solicitud: hasta el {rescate[0]}. "
                        f"Centro: {rescate[1]}." if rescate else "")
                 ),
+                extra={"volver_a_resumir": RESUMIR_OTRA_VEZ} if rescate else {},
             ))
         return out
 
