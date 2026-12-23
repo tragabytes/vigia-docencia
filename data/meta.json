@@ -4,7 +4,7 @@
   "total_relevant": 449,
   "total_irrelevant": 478,
   "total_enriched": 926,
-  "total_open_deadlines": 89,
+  "total_open_deadlines": 90,
   "by_category": {
     "bolsa": 39,
     "ele": 424,
@@ -18,13 +18,13 @@
   },
   "days_watching": 240,
   "first_seen_at": "2026-04-26T19:28:50.171469",
-  "last_run_at": "2026-12-23T08:24:04.786319+00:00",
+  "last_run_at": "2026-12-23T14:49:29.815597+00:00",
   "next_run_at": "2026-12-24T08:00:00+00:00",
   "sources_online": 9,
   "sources_total": 11,
   "targets_active": 7,
-  "targets_urgent": 2,
+  "targets_urgent": 3,
   "targets_total": 25,
   "version": "0.4.0",
-  "commit": "04beaa0"
+  "commit": "ac5f0bc"
 }
