@@ -69,8 +69,8 @@
     "desc": "Ministerio de Educación, Formación Profesional y Deportes (MEFD)",
     "hits": 14,
     "active": true,
-    "nearest_deadline": "2026-12-24",
-    "days_until": 0,
+    "nearest_deadline": "2026-12-28",
+    "days_until": 4,
     "urgent": true,
     "latest_phase": "convocatoria",
     "item_ids": [
