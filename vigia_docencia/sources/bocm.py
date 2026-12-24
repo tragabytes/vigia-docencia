@@ -29,7 +29,7 @@ import requests
 
 from vigia.config import normalize
 from vigia.sources._pdf import download_and_extract_pdf
-from vigia.sources.base import RawItem, Source, con_reintento
+from vigia.sources.base import RawItem, Source, con_reintento, dias_de_boletin
 
 logger = logging.getLogger(__name__)
 
@@ -110,13 +110,11 @@ TITLE_FAST_KEYWORDS = [
 class BOCMSource(Source):
     name = "bocm"
     probe_url = BOCM_ULTIMO_BOLETIN
+    por_dias = True  # el núcleo apunta qué boletín no se ha podido leer y lo vuelve a pedir
 
     def fetch(self, since_date: date) -> list[RawItem]:
         items: list[RawItem] = []
-        for delta in range((date.today() - since_date).days + 1):
-            target = since_date + timedelta(days=delta)
-            if target.weekday() == 6:
-                continue  # el BOCM sale de lunes a sábado
+        for target in dias_de_boletin(since_date, date.today(), self.pendientes):
             try:
                 content = self._fetch_edicion(target)
                 if content is None:

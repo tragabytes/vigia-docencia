@@ -14,7 +14,7 @@ universidad en contexto ELE) y roles 100% en inglés.
 """
 from __future__ import annotations
 
-from vigia.profile import Profile
+from vigia.profile import Motivo, Profile
 from vigia.sources.sap_successfactors import SapEmpresa
 from vigia.sources.teamtailor import TeamtailorPortal
 from vigia.sources.workday import WorkdayPortal
@@ -519,6 +519,15 @@ PERFIL_DOCENCIA = Profile(
         ("Concurso de traslados estatal",
          r"traslados de ambito estatal|concurso de traslados de los cuerpos"),
     ),
+    # «¿Por qué me llega?» (spec 006 del núcleo): lo que no explican sus palabras.
+    motivos=(
+        Motivo("está en TodoELE, que solo publica trabajo de español", fuente="todoele",
+               prueba=r"\b(?:spanish|espanol|ele)\b"),
+        Motivo("está en ProfesoresdeELE, que solo publica trabajo de español",
+               fuente="profesoresdeele", prueba=r"\b(?:espanol|ele)\b"),
+        Motivo("está en TES, donde busco ofertas para enseñar español", fuente="tes"),
+        Motivo("es de profesorado de Secundaria", patron=r"^secundaria$"),
+    ),
     # Panel (spec 005 del núcleo): solo lo propio de este bot.
     panel={
         "nombre": "vigía-docencia",
@@ -530,6 +539,8 @@ PERFIL_DOCENCIA = Profile(
                   "privada": "Colegios", "ele": "Español", "lectorado": "Español",
                   "auxiliar": "Español"},
         "tipo_defecto": "Otros",
+        # TES no deja leer sus ofertas: el título sale de la dirección.
+        "titulos_propios": ("tes",),
         "pregunta": "¿Dónde buscas?",
         "opciones": (("madrid", "Madrid"), ("espana", "Resto de España"),
                      ("fuera", "Otros países"), ("online", "Online")),
