@@ -2,6 +2,11 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**24/12/2026, tarde: núcleo v0.26.0** (spec 006, fase 3; D141-D144 del núcleo): en cada ficha del panel, «¿Por qué me llega?» enseña las frases del anuncio que cuentan y dice por qué llega, cuándo salió y qué hacer ahora.
+- **Los motivos de este bot** están en `motivos` de `profile.py`. De las 137 abiertas, 89 se explican por el portal: 48 de TodoELE, que solo publica trabajo de español, y 41 de TES, que no se deja leer.
+- **El BOCM se pide día a día**: el boletín que no conteste se nombra en «¿Se ha leído todo?» y se vuelve a pedir hasta diez días.
+- **Por comprobar**: `anuncios: N leídos de M que faltaban` en el log del daily.
+
 **24/12/2026: núcleo v0.25.0** (spec 006, fase 2; D131-D140 del núcleo): Vigía lee las bases de los anuncios del BOE y del BOCM, y el aviso dice qué piden: «si tienes…», «solo si ya eres…», la tasa y dónde se pide. De los 11 de este año lee 8, y de los otros dice dónde están.
 - **Melilla, Geografía e Historia**: el aviso del 24/12 salió en verde y es solo para quien ya es del Cuerpo de Profesores. En el panel pasa a gris.
 - `se_da_por_hecho` va vacío en el perfil: no consta qué títulos tiene quien recibe los avisos, así que se dice todo lo que pidan.

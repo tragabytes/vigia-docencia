@@ -64,6 +64,18 @@ def test_lee_cada_dia_de_lunes_a_sabado_con_su_fecha():
     assert src.last_errors == []
 
 
+def test_el_que_no_se_pudo_leer_se_vuelve_a_pedir():
+    """El jueves 24/12/2026 el BOCM no contestó en todo el día: sin esto, el lunes ya
+    no se miraría (el núcleo dice cuáles faltan en `pendientes`)."""
+    web, pedidas = _web()
+    with web:
+        src = BOCMSource()
+        src.pendientes = (date(2026, 12, 3),)
+        items = src.fetch(date(2026, 12, 14))
+    assert pedidas == ["20261203", "20261214"] and len(items) == 2
+    assert BOCMSource.por_dias
+
+
 def test_un_festivo_sin_boletin_no_es_error():
     web, _ = _web(sin=("20261214",))
     with web:
