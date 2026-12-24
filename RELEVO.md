@@ -2,6 +2,11 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**24/12/2026, última hora: núcleo v0.27.1** (D150-D152 del núcleo): los enlaces para apuntarse, enteros. TodoELE y el BOCM escriben recortadas las direcciones largas, y la IA copiaba la recortada, le ponía el final a ojo o no daba ninguna.
+- **Eran más de los que se había dicho**: 54 avisos abiertos sin el enlace bueno (51 de TodoELE y 3 del BOCM), no 7. El de los interinos abría, pero la lista de 2021-2022, ya cerrada, en vez de la de 2026-2027.
+- **Los guardados se arreglan al rehacer el panel**, sin avisar a nadie. Lo que ya se mandó por Telegram se queda como estaba: el enlace bueno está en el panel.
+- **Por comprobar** en el primer aviso nuevo de TodoELE: que lleva el enlace de la oferta, y entero. Lo que queda por mirar de los enlaces, en «Visto de paso» de [`tasks.md`](https://github.com/tragabytes/vigia-core/blob/main/specs/006-por-que-me-llega/tasks.md).
+
 **24/12/2026, noche: núcleo v0.27.0** (spec 006, fase 4; D145-D149 del núcleo): cada aviso de Telegram lleva una cita plegada, «¿Por qué me llega?», con el motivo a la vista. Al tocarla sale el resto y, si hay una frase guardada, «Enséñamelo en el anuncio», que la abre en el panel. Los recordatorios de cierre también la llevan.
 - **No llegan más mensajes**: rehechos los de verdad desde el 20 de noviembre, 32 en vez de 34.
 - **Seis de cada diez citas dan como motivo el portal** (TodoELE o TES). Es verdad, pero dice poco.
@@ -73,7 +78,6 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 3. ~~**Prueba de Haiku 5.5 hasta el 30/10**~~ — **cerrada el 19/12** (D54 del núcleo): el enricher usa Haiku 5.5 y Sonnet 4.6 **de forma fija** y avisa si cualquiera de los dos dice SÍ. Haiku solo se dejaba oposiciones de Geografía e Historia; Sonnet 4.6 solo, los «Teacher of Spanish» británicos y puestos de español en universidades extranjeras. Las discrepancias siguen en el log (`Testigo:`); ya no hace falta mirarlas cada lunes.
 
 ## Pendientes
-- **19 avisos de TodoELE se mandaron con el enlace de inscripción cortado** (4, también con el de las bases), y 7 seguían abiertos el 24/12. El del anuncio sí funciona, y ahí está el bueno. Hay otros 17 anuncios así que la IA descartó. Su web enseña la dirección recortada («https://csusystem…») y pone la entera en el enlace; la IA solo lee el texto y devuelve la recortada. Arreglo pensado, en el núcleo: que la IA vea la dirección entera (solo en su lectura, porque `extract_clean_text` la usan otras fuentes para sus huellas y daría avisos falsos), no guardar nunca una dirección con «…», y reparar las guardadas, sin IA ni avisos.
 - **Decidir (Laureano): InfoJobs por su API oficial.** Es donde publican muchos colegios (p. ej. Gredos San Diego); la web bloquea. Hace falta que alguien saque una clave en developer.infojobs.net y sus condiciones prohíben guardar sus datos (el bot guardaría solo título y enlace): zona gris. Detalle en `specs/001-buscar-fuentes-docencia/catalogo.md`.
 - **Decidir (Laureano): H4 de la spec 001**, lo que no se puede vigilar: recordatorio de Fulbright (no sale en el BOE; abre a mediados de septiembre), PADI, Talento ECM, bolsa de FSIE. La lista de Español en EOI (0592-006) de Madrid está abierta permanentemente.
 - **Hueco que queda: ELE en Madrid y online.** Las academias pequeñas de Madrid (Aware, Expanish…) y las ofertas online solo aparecían en agregadores (Jobsora, Jooble) o LinkedIn, descartados por anti-robots, falta de clave o condiciones de uso.
