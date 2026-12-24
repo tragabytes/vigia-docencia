@@ -2,6 +2,12 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**24/12/2026: núcleo v0.25.0** (spec 006, fase 2; D131-D140 del núcleo): Vigía lee las bases de los anuncios del BOE y del BOCM, y el aviso dice qué piden: «si tienes…», «solo si ya eres…», la tasa y dónde se pide. De los 11 de este año lee 8, y de los otros dice dónde están.
+- **Melilla, Geografía e Historia**: el aviso del 24/12 salió en verde y es solo para quien ya es del Cuerpo de Profesores. En el panel pasa a gris.
+- `se_da_por_hecho` va vacío en el perfil: no consta qué títulos tiene quien recibe los avisos, así que se dice todo lo que pidan.
+- La **v0.24.2**, de esa misma mañana, trae la fecha exacta de las subvenciones: los profesores visitantes, hasta el **28/12**.
+- **Por comprobar**: `bases: N leídas de M` en el log, y que llega «Cierra en 4 días» el 24 por la tarde o «Cierra en 3 días» el 25.
+
 **23/12/2026, tarde: núcleo v0.24.0** (spec 006, fase 1; D123-D129 del núcleo): cada aviso, recordatorio y ficha del panel empieza diciendo si puede apuntarse: 🟢 puedes, 🟡 no lo sé seguro, ⚪️ ya no. Lo que ya estaba cerrado al verlo va en una línea al final.
 - Las ofertas nuevas de **TES** salen en 🟡: su web contesta con un error y solo se conoce el título. Contarlo al decidir en enero si se queda.
 - **Por comprobar** el 24/12: que los avisos empiezan por su color. Los profesores visitantes salen hasta el 24/12 (calculado) y la fecha buena es el **28/12 a las 15:00**: desde el 25 tiene que decir «No lo sé seguro», no «Ya no».
