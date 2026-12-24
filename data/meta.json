@@ -16,9 +16,9 @@
     "privada": 33,
     "traslado": 69
   },
-  "days_watching": 241,
+  "days_watching": 242,
   "first_seen_at": "2026-04-26T19:28:50.171469",
-  "last_run_at": "2026-12-24T15:16:37.753035+00:00",
+  "last_run_at": "2026-12-24T21:41:21.364050+00:00",
   "next_run_at": "2026-12-25T08:00:00+00:00",
   "sources_online": 10,
   "sources_total": 11,
@@ -26,5 +26,5 @@
   "targets_urgent": 4,
   "targets_total": 25,
   "version": "0.4.0",
-  "commit": "557c6bf"
+  "commit": "70b6a7a"
 }
