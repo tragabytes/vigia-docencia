@@ -18,7 +18,7 @@
   },
   "days_watching": 242,
   "first_seen_at": "2026-04-26T19:28:50.171469",
-  "last_run_at": "2026-12-25T08:10:51.844708+00:00",
+  "last_run_at": "2026-12-25T08:29:44.335815+00:00",
   "next_run_at": "2026-12-28T08:00:00+00:00",
   "sources_online": 10,
   "sources_total": 11,
@@ -26,5 +26,5 @@
   "targets_urgent": 4,
   "targets_total": 25,
   "version": "0.4.0",
-  "commit": "28ddb9c"
+  "commit": "eeb3ed4"
 }
