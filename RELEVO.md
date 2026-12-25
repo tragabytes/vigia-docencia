@@ -20,20 +20,20 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 **24/12/2026, tarde: núcleo v0.26.0** (spec 006, fase 3; D141-D144 del núcleo): en cada ficha del panel, «¿Por qué me llega?» enseña las frases del anuncio que cuentan y dice por qué llega, cuándo salió y qué hacer ahora.
 - **Los motivos de este bot** están en `motivos` de `profile.py`. De las 137 abiertas, 89 se explican por el portal: 48 de TodoELE, que solo publica trabajo de español, y 41 de TES, que no se deja leer.
 - **El BOCM se pide día a día**: el boletín que no conteste se nombra en «¿Se ha leído todo?» y se vuelve a pedir hasta diez días.
-- **Por comprobar**: `anuncios: N leídos de M que faltaban` en el log del daily.
+- **Comprobado** el 24/12: `anuncios: 30 leídos de 30 que faltaban`.
 
 **24/12/2026: núcleo v0.25.0** (spec 006, fase 2; D131-D140 del núcleo): Vigía lee las bases de los anuncios del BOE y del BOCM, y el aviso dice qué piden: «si tienes…», «solo si ya eres…», la tasa y dónde se pide. De los 11 de este año lee 8, y de los otros dice dónde están.
 - **Melilla, Geografía e Historia**: el aviso del 24/12 salió en verde y es solo para quien ya es del Cuerpo de Profesores. En el panel pasa a gris.
 - `se_da_por_hecho` va vacío en el perfil: no consta qué títulos tiene quien recibe los avisos, así que se dice todo lo que pidan.
 - La **v0.24.2**, de esa misma mañana, trae la fecha exacta de las subvenciones: los profesores visitantes, hasta el **28/12**.
-- **Por comprobar**: `bases: N leídas de M` en el log, y que llega «Cierra en 4 días» el 24 por la tarde o «Cierra en 3 días» el 25.
+- **Comprobado**: `bases: 2 leídas de 3`, el 24/12; y llegaron «Cierra en 4 días» esa tarde y «Cierra en 3 días» el 25.
 
 **23/12/2026, tarde: núcleo v0.24.0** (spec 006, fase 1; D123-D129 del núcleo): cada aviso, recordatorio y ficha del panel empieza diciendo si puede apuntarse: 🟢 puedes, 🟡 no lo sé seguro, ⚪️ ya no. Lo que ya estaba cerrado al verlo va en una línea al final.
 - Las ofertas nuevas de **TES** salen en 🟡: su web contesta con un error y solo se conoce el título. Contarlo al decidir en enero si se queda.
-- **Por comprobar** el 24/12: que los avisos empiezan por su color. Los profesores visitantes salen hasta el 24/12 (calculado) y la fecha buena es el **28/12 a las 15:00**: desde el 25 tiene que decir «No lo sé seguro», no «Ya no».
+- **Comprobado** el 25/12: los avisos empiezan por su color, y los profesores visitantes salen hasta el **28/12**, la fecha buena desde la v0.24.2 (cierran a las 15:00).
 
 **23/12/2026: núcleo v0.23.0** (D121-D122 del núcleo). Daily del 23/12 leído: 26 avisos y ningún error. Las 18 ofertas de TES rescatadas se habían quedado sin plazo, porque llegaron con la API sin saldo; el siguiente daily las resume otra vez, sin avisar.
-- **Por comprobar** el 24/12: 18 líneas `Se vuelve a resumir` y el plazo de esas ofertas en el panel.
+- **Comprobado** el 25/12: las 18 enseñan su plazo en el panel.
 - **En febrero**: quitar `RESCATE` y `RESUMIR_OTRA_VEZ` de `tes.py`.
 
 **22/12/2026, noche: panel nuevo para el móvil y núcleo v0.22.3** (spec 005 y D109-D120 del núcleo). La portada enseña convocatorias y ofertas, no avisos sueltos: qué se puede pedir, cuánto queda y qué ha cambiado desde la última visita. La misma oferta en TodoELE y TES sale una vez.
