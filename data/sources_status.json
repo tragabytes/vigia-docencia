@@ -5,7 +5,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 81,
     "leida_hoy": true
   },
@@ -15,7 +15,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 368,
     "leida_hoy": true
   },
@@ -25,7 +25,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 0
   },
   {
@@ -34,7 +34,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 6
   },
   {
@@ -43,7 +43,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 43,
     "leida_hoy": true
   },
@@ -53,7 +53,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 8
   },
   {
@@ -62,7 +62,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 5,
     "leida_hoy": true
   },
@@ -72,7 +72,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 1
   },
   {
@@ -81,7 +81,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 188,
     "leida_hoy": true
   },
@@ -91,8 +91,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
-    "total_hits": 236,
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
+    "total_hits": 238,
     "leida_hoy": true
   },
   {
@@ -101,7 +101,7 @@
     "status": "unknown",
     "code": null,
     "detail": "sin probe en este run",
-    "last_probe_at": "2026-12-25T08:10:51.844708+00:00",
+    "last_probe_at": "2026-12-25T15:21:41.207053+00:00",
     "total_hits": 1
   }
 ]
