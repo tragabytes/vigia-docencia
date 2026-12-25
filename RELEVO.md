@@ -2,6 +2,10 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**25/12/2026: núcleo v0.27.2** (D153 del núcleo): si una oferta da la misma dirección para las bases y para apuntarse, sale como «Inscribirme» en el panel y como «Inscripción» en el mensaje, no como «Bases». Son 8 ofertas abiertas de TodoELE. Las convocatorias oficiales y lo cerrado, igual que antes.
+- **Daily del 25/12, leído**: ningún aviso nuevo y un recordatorio, el «Cierra en 3 días» de los profesores visitantes, el primero que llega con «¿Por qué me llega?». Las diez fuentes se leyeron sin errores, también el BOCM.
+- **TES está cerrada por Navidad y vuelve el 27/12**: lo dice su web. Hasta entonces no abren los enlaces de sus 45 ofertas del panel.
+
 **24/12/2026, última hora: núcleo v0.27.1** (D150-D152 del núcleo): los enlaces para apuntarse, enteros. TodoELE y el BOCM escriben recortadas las direcciones largas, y la IA copiaba la recortada, le ponía el final a ojo o no daba ninguna.
 - **Eran más de los que se había dicho**: 54 avisos abiertos sin el enlace bueno (51 de TodoELE y 3 del BOCM), no 7. El de los interinos abría, pero la lista de 2021-2022, ya cerrada, en vez de la de 2026-2027.
 - **Los guardados se arreglan al rehacer el panel**, sin avisar a nadie. Lo que ya se mandó por Telegram se queda como estaba: el enlace bueno está en el panel.
