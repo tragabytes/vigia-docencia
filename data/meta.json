@@ -1,10 +1,10 @@
 {
   "total_items": 937,
-  "total_today": 6,
+  "total_today": 0,
   "total_relevant": 458,
   "total_irrelevant": 479,
   "total_enriched": 937,
-  "total_open_deadlines": 114,
+  "total_open_deadlines": 112,
   "by_category": {
     "bolsa": 40,
     "ele": 432,
@@ -18,8 +18,8 @@
   },
   "days_watching": 242,
   "first_seen_at": "2026-04-26T19:28:50.171469",
-  "last_run_at": "2026-12-24T22:37:41.827121+00:00",
-  "next_run_at": "2026-12-25T08:00:00+00:00",
+  "last_run_at": "2026-12-25T08:10:51.844708+00:00",
+  "next_run_at": "2026-12-28T08:00:00+00:00",
   "sources_online": 10,
   "sources_total": 11,
   "targets_active": 7,
