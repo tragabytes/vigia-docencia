@@ -2,6 +2,8 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**26/12/2026: núcleo v0.27.3** (D154-D157 del núcleo): el correo de una avería dice en el asunto qué fuente es, y no «Fuentes averiadas (1)». Ni el panel ni los avisos cambian.
+
 **25/12/2026: núcleo v0.27.2** (D153 del núcleo): si una oferta da la misma dirección para las bases y para apuntarse, sale como «Inscribirme» en el panel y como «Inscripción» en el mensaje, no como «Bases». Son 8 ofertas abiertas de TodoELE. Las convocatorias oficiales y lo cerrado, igual que antes.
 - **Daily del 25/12, leído**: ningún aviso nuevo y un recordatorio, el «Cierra en 3 días» de los profesores visitantes, el primero que llega con «¿Por qué me llega?». Las diez fuentes se leyeron sin errores, también el BOCM.
 - **Daily de respaldo del 25/12 por la tarde, leído**: dos ofertas nuevas de TodoELE, Casablanca (13/1) y Texas (15/1), en un mensaje. Las diez fuentes, sin errores.
