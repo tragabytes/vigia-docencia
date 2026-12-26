@@ -4,18 +4,20 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 
 **25/12/2026: núcleo v0.27.2** (D153 del núcleo): si una oferta da la misma dirección para las bases y para apuntarse, sale como «Inscribirme» en el panel y como «Inscripción» en el mensaje, no como «Bases». Son 8 ofertas abiertas de TodoELE. Las convocatorias oficiales y lo cerrado, igual que antes.
 - **Daily del 25/12, leído**: ningún aviso nuevo y un recordatorio, el «Cierra en 3 días» de los profesores visitantes, el primero que llega con «¿Por qué me llega?». Las diez fuentes se leyeron sin errores, también el BOCM.
+- **Daily de respaldo del 25/12 por la tarde, leído**: dos ofertas nuevas de TodoELE, Casablanca (13/1) y Texas (15/1), en un mensaje. Las diez fuentes, sin errores.
+- **Lunes 28/12, qué mirar**: «Cierra HOY» de los profesores visitantes, «Cierra mañana» de Secundaria en la Generalitat Valenciana, y que las ofertas de TES vuelven a abrir.
 - **TES está cerrada por Navidad y vuelve el 27/12**: lo dice su web. Hasta entonces no abren los enlaces de sus 45 ofertas del panel.
 
 **24/12/2026, última hora: núcleo v0.27.1** (D150-D152 del núcleo): los enlaces para apuntarse, enteros. TodoELE y el BOCM escriben recortadas las direcciones largas, y la IA copiaba la recortada, le ponía el final a ojo o no daba ninguna.
 - **Eran más de los que se había dicho**: 54 avisos abiertos sin el enlace bueno (51 de TodoELE y 3 del BOCM), no 7. El de los interinos abría, pero la lista de 2021-2022, ya cerrada, en vez de la de 2026-2027.
 - **Los guardados se arreglan al rehacer el panel**, sin avisar a nadie. Lo que ya se mandó por Telegram se queda como estaba: el enlace bueno está en el panel.
-- **Por comprobar** en el primer aviso nuevo de TodoELE: que lleva el enlace de la oferta, y entero. Lo que queda por mirar de los enlaces, en «Visto de paso» de [`tasks.md`](https://github.com/tragabytes/vigia-core/blob/main/specs/006-por-que-me-llega/tasks.md).
+- **Comprobado** el 25/12 por la tarde: los dos primeros avisos nuevos de TodoELE llevan el enlace de la oferta, entero, y abre. Lo que queda por mirar de los enlaces, en «Visto de paso» de [`tasks.md`](https://github.com/tragabytes/vigia-core/blob/main/specs/006-por-que-me-llega/tasks.md).
 
 **24/12/2026, noche: núcleo v0.27.0** (spec 006, fase 4; D145-D149 del núcleo): cada aviso de Telegram lleva una cita plegada, «¿Por qué me llega?», con el motivo a la vista. Al tocarla sale el resto y, si hay una frase guardada, «Enséñamelo en el anuncio», que la abre en el panel. Los recordatorios de cierre también la llevan.
 - **No llegan más mensajes**: rehechos los de verdad desde el 20 de noviembre, 32 en vez de 34.
 - **Seis de cada diez citas dan como motivo el portal** (TodoELE o TES). Es verdad, pero dice poco.
 - **El panel también cambia**: «Hoy…» cuenta todo lo que se avisó (27 respuestas).
-- **Por comprobar** en el primer daily con avisos: que la cita llega plegada y que «Enséñamelo» abre su ficha.
+- **Comprobado** el 26/12, en un ordenador: la dirección de «Enséñamelo» abre su ficha con la frase resaltada (la de los profesores visitantes). Que la cita llegue plegada solo se ve en el teléfono.
 
 **24/12/2026, tarde: núcleo v0.26.0** (spec 006, fase 3; D141-D144 del núcleo): en cada ficha del panel, «¿Por qué me llega?» enseña las frases del anuncio que cuentan y dice por qué llega, cuándo salió y qué hacer ahora.
 - **Los motivos de este bot** están en `motivos` de `profile.py`. De las 137 abiertas, 89 se explican por el portal: 48 de TodoELE, que solo publica trabajo de español, y 41 de TES, que no se deja leer.
@@ -60,7 +62,7 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 - **BOCM**: se pide cada edición por su fecha, de lunes a sábado (antes, si fallaba el RSS se perdía el día: pasó el viernes 11/12), y los PDF de uno en uno con 10 s de pausa, como pide su `robots.txt`.
 - **Plazos «N días hábiles»**: los calcula el núcleo. Hasta ahora no había ninguno estimado, así que esas convocatorias no tenían recordatorio.
 - Una oferta de un «English Speaking School» ya no se descarta por el nombre del colegio.
-- **Por comprobar** en el primer daily con v0.19.0: `bocm N raw items, 0 errores` en el log, y que un mensaje de la oposición de la Generalitat Valenciana (cierra el 29/12) sale como recordatorio.
+- **Comprobado**: el recordatorio de 7 días de la oposición de la Generalitat Valenciana (cierra el 29/12) salió el 22/12, y el 25/12 el log dice `bocm 9 raw items, 0 errores`.
 
 **21/12/2026: recordatorios solo para procesos públicos** (Laureano; núcleo v0.18.0, D70-D72). Del 16/10 al 21/12 llegaron 643 recordatorios de cierre de plazo (mediana 13 al día, máximo 71); 577 eran de ofertas de TodoELE y TES, con hasta tres por oferta. Ahora las ofertas de colegios (`privada`) y de ELE (`ele`) se avisan una vez, al salir, y solo se recuerdan oposiciones, bolsas, traslados, interinidades, lectorados y auxiliares. Un item sin clasificar sí se recuerda. **Por comprobar** en el primer daily con v0.18.0: los `Recordatorios de cierre de plazo` del log, solo de BOE, BOCM o Novedades de RRHH. **Para deshacerlo**: quitar `deadline_reminder_excluded_types` de `vigia_docencia/profile.py`.
 
