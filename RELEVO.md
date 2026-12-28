@@ -2,12 +2,16 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**28/12/2026, [daily](https://github.com/tragabytes/vigia-docencia/actions/runs/52253310651) leído: bien.** Seis ofertas nuevas de español en el extranjero, y los recordatorios de los profesores visitantes (cierran hoy) y de Secundaria en la Generalitat Valenciana (mañana).
+- **TES ha vuelto**: 27 ofertas leídas, y las cuatro que se han probado abren.
+- **Por comprobar** en el próximo daily: que se lee el BOCM del 26/12, que hoy no contestó. Su sumario, mirado a mano, no trae nada de profesorado.
+
 **26/12/2026: núcleo v0.27.3** (D154-D157 del núcleo): el correo de una avería dice en el asunto qué fuente es, y no «Fuentes averiadas (1)». Ni el panel ni los avisos cambian.
 
 **25/12/2026: núcleo v0.27.2** (D153 del núcleo): si una oferta da la misma dirección para las bases y para apuntarse, sale como «Inscribirme» en el panel y como «Inscripción» en el mensaje, no como «Bases». Son 8 ofertas abiertas de TodoELE. Las convocatorias oficiales y lo cerrado, igual que antes.
 - **Daily del 25/12, leído**: ningún aviso nuevo y un recordatorio, el «Cierra en 3 días» de los profesores visitantes, el primero que llega con «¿Por qué me llega?». Las diez fuentes se leyeron sin errores, también el BOCM.
 - **Daily de respaldo del 25/12 por la tarde, leído**: dos ofertas nuevas de TodoELE, Casablanca (13/1) y Texas (15/1), en un mensaje. Las diez fuentes, sin errores.
-- **Lunes 28/12, qué mirar**: «Cierra HOY» de los profesores visitantes, «Cierra mañana» de Secundaria en la Generalitat Valenciana, y que las ofertas de TES vuelven a abrir.
+- **Lunes 28/12, qué mirar** (comprobado, arriba): «Cierra HOY» de los profesores visitantes, «Cierra mañana» de Secundaria en la Generalitat Valenciana, y que las ofertas de TES vuelven a abrir.
 - **TES está cerrada por Navidad y vuelve el 27/12**: lo dice su web. Hasta entonces no abren los enlaces de sus 45 ofertas del panel.
 
 **24/12/2026, última hora: núcleo v0.27.1** (D150-D152 del núcleo): los enlaces para apuntarse, enteros. TodoELE y el BOCM escriben recortadas las direcciones largas, y la IA copiaba la recortada, le ponía el final a ojo o no daba ninguna.
