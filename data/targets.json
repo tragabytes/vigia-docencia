@@ -70,7 +70,7 @@
     "hits": 14,
     "active": true,
     "nearest_deadline": "2026-12-28",
-    "days_until": 3,
+    "days_until": 0,
     "urgent": true,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -97,7 +97,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 6,
+    "days_until": 3,
     "urgent": true,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -149,7 +149,7 @@
     "hits": 50,
     "active": true,
     "nearest_deadline": "2026-12-29",
-    "days_until": 4,
+    "days_until": 1,
     "urgent": true,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -260,7 +260,7 @@
     "hits": 9,
     "active": true,
     "nearest_deadline": "2027-02-01",
-    "days_until": 38,
+    "days_until": 35,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -331,9 +331,9 @@
     "desc": "Tres Cantos — convocatorias de empleo público",
     "hits": 2,
     "active": true,
-    "nearest_deadline": "2026-12-26",
-    "days_until": 1,
-    "urgent": true,
+    "nearest_deadline": null,
+    "days_until": null,
+    "urgent": false,
     "latest_phase": "otro",
     "item_ids": [
       "6a1f6c6c65f45268",
