@@ -6,6 +6,8 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 - **TES ha vuelto**: 27 ofertas leídas, y las cuatro que se han probado abren.
 - **Por comprobar** en el próximo daily: que se lee el BOCM del 26/12, que hoy no contestó. Su sumario, mirado a mano, no trae nada de profesorado.
 
+**Pendiente de analizar con Laureano** (28/12): ordenar las ofertas de español según lo que encaja, bolsas de otras comunidades, InfoJobs y un calendario de lo que no se vigila. Investigado y sin decidir, en la [spec 007 del núcleo](https://github.com/tragabytes/vigia-core/blob/main/specs/007-proximas-mejoras/spec.md). **Con fecha**: TES, antes del 8/1/2027.
+
 **26/12/2026: núcleo v0.27.3** (D154-D157 del núcleo): el correo de una avería dice en el asunto qué fuente es, y no «Fuentes averiadas (1)». Ni el panel ni los avisos cambian.
 
 **25/12/2026: núcleo v0.27.2** (D153 del núcleo): si una oferta da la misma dirección para las bases y para apuntarse, sale como «Inscribirme» en el panel y como «Inscripción» en el mensaje, no como «Bases». Son 8 ofertas abiertas de TodoELE. Las convocatorias oficiales y lo cerrado, igual que antes.
