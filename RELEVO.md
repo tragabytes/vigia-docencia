@@ -2,6 +2,13 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**29/12/2026: núcleo v0.29.0** (D167-D172 del núcleo; [spec 011](https://github.com/tragabytes/vigia-core/blob/main/specs/011-arquitectura/tasks.md)).
+- **Traslados**: los de otras comunidades se descartan sin preguntar a la IA. El de Madrid y el del Ministerio siguen llegando.
+- **Plazos de TodoELE**: manda la «Fecha límite» de su web. Se corrigen cuatro ya guardados, sin avisar.
+- **Portales de empleo**: uno nuevo se mira entero, y el que vuelve de una avería, desde la última vez que se leyó. **Workday sigue apagada**, así que la bolsa del CEU aún no llega.
+- **Por comprobar**, en el daily del 30/12: el log dice «Plazos corregidos con la fecha de su web: 4» y no llegan de golpe ofertas viejas.
+- **Siguen sin mandarse** las 27 ofertas de TES de cuando no se leía (D96 y D171).
+
 **29/12/2026: núcleo v0.28.0**, con dos mejoras (D161-D165 del núcleo).
 - **Lo que no encaja, en una línea** ([spec 010](https://github.com/tragabytes/vigia-core/blob/main/specs/010-lo-que-no-encaja/spec.md)): las ofertas que exigen algo que quien las recibe no tiene salen al final del mensaje, con el motivo. **Encendido el 29/12.** La lista está en `VIGIA_NO_ENCAJA`, en `.github/workflows/daily.yml`, a la vista (Laureano, 29/12: sin secreto). Para cambiarla, editar esa línea; los códigos están en la spec.
 - **Calendario** ([spec 009](https://github.com/tragabytes/vigia-core/blob/main/specs/009-calendario/spec.md)): el 1/9/2027 avisará de los lectores de español de Fulbright. La lista está en `calendario`, en `profile.py`.

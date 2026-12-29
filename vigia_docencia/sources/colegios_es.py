@@ -54,8 +54,12 @@ class ColegiosEsSource(Source):
         except Exception:
             return 0
 
+    def listados(self) -> tuple:
+        return (self.name,)
+
     def fetch(self, since_date: date) -> list[RawItem]:
         items: list[RawItem] = []
+        since_date = self.desde(self.name, since_date)
         for page in range(1, MAX_PAGINAS + 1):
             params = {"paged": page} if page > 1 else None
             try:
@@ -69,10 +73,12 @@ class ColegiosEsSource(Source):
             except Exception as exc:
                 logger.warning("Colegios.es feed error (página %d): %s", page, exc)
                 self.last_errors.append(f"página {page}: {exc}")
+                self.leidos_hoy.discard(self.name)
                 break
             entradas = _items(resp.content)
             if not entradas:
                 break
+            self.leidos_hoy.add(self.name)
             items.extend(self._parse(resp.content, since_date))
             # Más nuevas primero: si la más antigua de la página ya está fuera
             # de la ventana, no hace falta la siguiente.

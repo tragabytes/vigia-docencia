@@ -59,12 +59,16 @@ class ColejobsSource(Source):
     name = "colejobs"
     probe_url = LISTADO_URL
 
+    def listados(self) -> tuple:
+        return (self.name,)
+
     def probe_content_count(self) -> int:
         return self._probe_count_selector(LISTADO_URL, ITEM_CSS)
 
     def fetch(self, since_date: date) -> list[RawItem]:
         items: list[RawItem] = []
         vistas: set[str] = set()
+        since_date = self.desde(self.name, since_date)
         for n in range(1, MAX_PAGINAS + 1):
             url = LISTADO_URL if n == 1 else PAGINA_URL.format(n=n)
             try:
@@ -75,6 +79,7 @@ class ColejobsSource(Source):
             except Exception as exc:
                 logger.warning("Colejobs error (página %d): %s", n, exc)
                 self.last_errors.append(f"página {n}: {exc}")
+                self.leidos_hoy.discard(self.name)
                 break
             ofertas = _ofertas(resp.content)
             urls = {o[0] for o in ofertas}
@@ -82,6 +87,7 @@ class ColejobsSource(Source):
             if not urls or urls <= vistas:
                 break
             vistas |= urls
+            self.leidos_hoy.add(self.name)
             items.extend(
                 i for i in self._parse(resp.content, since_date)
                 if i.url not in {x.url for x in items}

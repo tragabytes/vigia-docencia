@@ -14,7 +14,7 @@ universidad en contexto ELE) y roles 100% en inglés.
 """
 from __future__ import annotations
 
-from vigia.profile import Cita, Motivo, Profile
+from vigia.profile import Cita, Descarte, Motivo, Profile
 from vigia.sources.sap_successfactors import SapEmpresa
 from vigia.sources.teamtailor import TeamtailorPortal
 from vigia.sources.workday import WorkdayPortal
@@ -528,6 +528,17 @@ PERFIL_DOCENCIA = Profile(
         Motivo("está en TES, donde busco ofertas para enseñar español", fuente="tes"),
         Motivo("es de profesorado de Secundaria", patron=r"^secundaria$"),
     ),
+    # Lo que no hace falta preguntar a la IA (spec 011 del núcleo). El 4/11/2026 dio por
+    # buenos 12 concursos de traslados de otras comunidades: su texto no dice de cuál es.
+    descartes=(
+        Descarte("Concurso de traslados de otra comunidad autónoma: solo cuentan el de la "
+                 "Comunidad de Madrid y el del Ministerio.",
+                 titulo=r"\b(?:concursos?|convocatoria) de traslados?\b",
+                 departamento=r"^comuni(?:dad|tat)\b(?!.*\bmadrid\b)",
+                 tipo="concurso_traslados"),
+    ),
+    # TodoELE da el cierre en un campo suyo, en el listado y en cada oferta.
+    fecha_en_ficha={"todoele": r"Fecha límite:?\s*(\d{1,2})/(\d{1,2})/(\d{4})"},
     # Lo que sale cada año y ninguna fuente trae (spec 009 del núcleo). Al llegar el
     # aviso, poner las fechas de ese año.
     calendario=(
