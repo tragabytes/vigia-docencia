@@ -47,7 +47,7 @@ Cada una lleva, antes de publicar:
 - [x] Actualizar la regla 1 del `CLAUDE.md` de docencia con el alcance nuevo (Comunidad de Madrid y online) — PR #32
 
 ## H4 · Lo que no se puede vigilar
-- [ ] Decidir con Laureano la forma (avisos por fecha, lista fija en el dashboard…) cuando H2 diga cuántas son
+- [x] Un aviso por fecha, solo para Fulbright (Laureano, 29/12/2026; [spec 009 del núcleo](https://github.com/tragabytes/vigia-core/blob/main/specs/009-calendario/spec.md))
 
 ## Aparecido al ejecutar (16/10)
 - **Límite de gasto de la API agotado a finales de septiembre** («You have reached your specified API usage limits… 2026-10-01»). Del 22 al 29/09 el enricher no resumió nada: 15 items de docencia y 1 de enfermería siguen sin enriquecer, y por no estar marcados «no relevantes» probablemente llegaron a Telegram sin filtrar. Docencia no tiene workflow de mantenimiento que los reintente. **Afecta a H3**: más fuentes = más llamadas. Pendiente: decidir con Laureano el límite y reintentar esos items.

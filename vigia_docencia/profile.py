@@ -14,7 +14,7 @@ universidad en contexto ELE) y roles 100% en inglés.
 """
 from __future__ import annotations
 
-from vigia.profile import Motivo, Profile
+from vigia.profile import Cita, Motivo, Profile
 from vigia.sources.sap_successfactors import SapEmpresa
 from vigia.sources.teamtailor import TeamtailorPortal
 from vigia.sources.workday import WorkdayPortal
@@ -527,6 +527,14 @@ PERFIL_DOCENCIA = Profile(
                fuente="profesoresdeele", prueba=r"\b(?:espanol|ele)\b"),
         Motivo("está en TES, donde busco ofertas para enseñar español", fuente="tes"),
         Motivo("es de profesorado de Secundaria", patron=r"^secundaria$"),
+    ),
+    # Lo que sale cada año y ninguna fuente trae (spec 009 del núcleo). Al llegar el
+    # aviso, poner las fechas de ese año.
+    calendario=(
+        Cita("fulbright-lectores", "09-01", "lectores de español en EE. UU. (Fulbright)",
+             "En 2026 abrió el 10 de septiembre y cerró el 14 de octubre. Pide un "
+             "examen oficial de inglés.",
+             "https://fulbright.es/programas-y-becas/becas-para-espanoles/"),
     ),
     # Panel (spec 005 del núcleo): solo lo propio de este bot.
     panel={
