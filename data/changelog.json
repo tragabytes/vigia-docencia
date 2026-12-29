@@ -1,10 +1,26 @@
 [
   {
-    "date": "2026-12-22",
-    "commit": "2f277f3",
-    "kind": "fix",
+    "date": "2026-12-29",
+    "commit": "20d24ff",
+    "kind": "feat",
     "scope": "",
-    "title": "la regla de los listados no alcanza a las demás novedades de interinos",
-    "body": "Claude-Session: https://claude.ai/code/session_01QaVzAAGSfRWWZesRMMnMPU"
+    "title": "núcleo v0.29.0, traslados y plazos por regla y repaso de lo abierto (#90)",
+    "body": "- Los traslados de otras comunidades se descartan sin preguntar a la IA."
+  },
+  {
+    "date": "2026-12-29",
+    "commit": "638dae6",
+    "kind": "feat",
+    "scope": "",
+    "title": "la lista de lo que no encaja, en el daily (#89)",
+    "body": "Claude-Session: https://claude.ai/code/session_01QaVzABrihhkmPBd1W4EBE2"
+  },
+  {
+    "date": "2026-12-29",
+    "commit": "fcd3ba1",
+    "kind": "feat",
+    "scope": "",
+    "title": "núcleo v0.28.0, lo que no encaja en una línea y calendario (#88)",
+    "body": "Claude-Session: https://claude.ai/code/session_01QaVzABrihhkmPBd1W4EBE2"
   }
 ]
