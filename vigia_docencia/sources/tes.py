@@ -71,6 +71,9 @@ class TesSource(Source):
     name = "tes"
     probe_url = SITEMAP_URL
 
+    def listados(self) -> tuple:
+        return (self.name,)
+
     def probe_content_count(self) -> int:
         try:
             resp = requests.get(SITEMAP_URL, headers=self._default_headers(), timeout=HTTP_TIMEOUT)
@@ -94,7 +97,8 @@ class TesSource(Source):
             logger.warning(msg)
             self.last_errors.append(msg)
             return []
-        items = self._parse(resp.text, since_date)
+        items = self._parse(resp.text, self.desde(self.name, since_date))
+        self.leidos_hoy.add(self.name)
         logger.info("TES: %d ofertas de español en rango", len(items))
         return items
 

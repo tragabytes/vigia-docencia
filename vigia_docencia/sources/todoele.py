@@ -56,6 +56,9 @@ class TodoEleSource(Source):
     name = "todoele"
     probe_url = LISTADO_URL
 
+    def listados(self) -> tuple:
+        return (self.name,)
+
     def probe_content_count(self) -> int:
         return self._probe_count_selector(LISTADO_URL, ROW_CSS)
 
@@ -76,6 +79,9 @@ class TodoEleSource(Source):
                 break
             filas_html.append(resp.content)
 
+        if filas_html and not self.last_errors:
+            self.leidos_hoy.add(self.name)
+        since_date = self.desde(self.name, since_date)
         fechas = self._fetch_fechas_alta()
         items: list[RawItem] = []
         seen: set[str] = set()
@@ -137,7 +143,9 @@ class TodoEleSource(Source):
                 url=url,
                 title=title,
                 date=pub_date,
-                text=f"Oferta ELE (español como lengua extranjera). {empleador}. {pais}.",
+                text=(f"Oferta ELE (español como lengua extranjera). {empleador}. {pais}."
+                      + (f" Fecha límite: {limite[8:]}/{limite[5:7]}/{limite[:4]}."
+                         if limite else "")),
                 extra={"empleador": empleador, "pais": pais, "fecha_limite": limite},
             ))
         return items
