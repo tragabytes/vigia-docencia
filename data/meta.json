@@ -1,10 +1,10 @@
 {
   "total_items": 952,
-  "total_today": 13,
+  "total_today": 0,
   "total_relevant": 467,
   "total_irrelevant": 485,
   "total_enriched": 952,
-  "total_open_deadlines": 116,
+  "total_open_deadlines": 113,
   "by_category": {
     "bolsa": 41,
     "ele": 443,
@@ -16,15 +16,15 @@
     "privada": 33,
     "traslado": 69
   },
-  "days_watching": 245,
+  "days_watching": 246,
   "first_seen_at": "2026-04-26T19:28:50.171469",
-  "last_run_at": "2026-12-28T18:18:04.855800+00:00",
-  "next_run_at": "2026-12-29T08:00:00+00:00",
-  "sources_online": 10,
+  "last_run_at": "2026-12-29T08:09:07.099547+00:00",
+  "next_run_at": "2026-12-30T08:00:00+00:00",
+  "sources_online": 9,
   "sources_total": 11,
   "targets_active": 7,
-  "targets_urgent": 3,
+  "targets_urgent": 2,
   "targets_total": 25,
   "version": "0.4.0",
-  "commit": "1630957"
+  "commit": "0703fb3"
 }

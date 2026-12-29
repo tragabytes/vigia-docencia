@@ -6,21 +6,5 @@
     "scope": "",
     "title": "la regla de los listados no alcanza a las demás novedades de interinos",
     "body": "Claude-Session: https://claude.ai/code/session_01QaVzAAGSfRWWZesRMMnMPU"
-  },
-  {
-    "date": "2026-12-22",
-    "commit": "89f0070",
-    "kind": "feat",
-    "scope": "",
-    "title": "fuera traslados de otras comunidades y listados de interinos sin nuestras especialidades",
-    "body": "Claude-Session: https://claude.ai/code/session_01QaVzAAGSfRWWZesRMMnMPU"
-  },
-  {
-    "date": "2026-12-22",
-    "commit": "5b0919c",
-    "kind": "feat",
-    "scope": "",
-    "title": "mensaje claro y 18 ofertas de TES rescatadas (núcleo v0.20.0)",
-    "body": "Claude-Session: https://claude.ai/code/session_01QaVzAEbG7Pk6LwhD39UdZn"
   }
 ]
