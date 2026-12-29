@@ -2,11 +2,17 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**29/12/2026: núcleo v0.28.0**, con dos mejoras (D161-D165 del núcleo).
+- **Lo que no encaja, en una línea** ([spec 010](https://github.com/tragabytes/vigia-core/blob/main/specs/010-lo-que-no-encaja/spec.md)): las ofertas que exigen algo que quien las recibe no tiene salen al final del mensaje, con el motivo. **Apagado hasta que Laureano cree el secreto `VIGIA_NO_ENCAJA`** en este repo. Los códigos están en la spec; cuáles son los suyos no se escribe aquí, que es público.
+- **Calendario** ([spec 009](https://github.com/tragabytes/vigia-core/blob/main/specs/009-calendario/spec.md)): el 1/9/2027 avisará de los lectores de español de Fulbright. La lista está en `calendario`, en `profile.py`.
+- **Por comprobar**: el daily del 30/12, y el primero con el secreto puesto (el log no debe decir «no se entiende»).
+- **No se buscan** puestos de Historia enteramente en inglés (Laureano, 29/12): el alcance sigue igual.
+
 **28/12/2026, [daily](https://github.com/tragabytes/vigia-docencia/actions/runs/52253310651) leído: bien.** Seis ofertas nuevas de español en el extranjero, y los recordatorios de los profesores visitantes (cierran hoy) y de Secundaria en la Generalitat Valenciana (mañana).
 - **TES ha vuelto**: 27 ofertas leídas, y las cuatro que se han probado abren.
 - **Por comprobar** en el próximo daily: que se lee el BOCM del 26/12, que hoy no contestó. Su sumario, mirado a mano, no trae nada de profesorado.
 
-**Pendiente de analizar con Laureano** (28/12): ordenar las ofertas de español según lo que encaja, bolsas de otras comunidades, InfoJobs y un calendario de lo que no se vigila. Utilidad medida en seis meses, en la [spec 007 del núcleo](https://github.com/tragabytes/vigia-core/blob/main/specs/007-proximas-mejoras/resultados.md). El calendario ya tiene [spec](https://github.com/tragabytes/vigia-core/blob/main/specs/009-calendario/spec.md). **Con fecha**: las bolsas, otra vez en marzo.
+**Pendiente de analizar con Laureano** (28/12): bolsas de otras comunidades e InfoJobs. Utilidad medida en seis meses, en la [spec 007 del núcleo](https://github.com/tragabytes/vigia-core/blob/main/specs/007-proximas-mejoras/resultados.md). **Con fecha**: las bolsas, otra vez en marzo.
 
 **29/12/2026: TES se queda** (Laureano; D160 del núcleo). El daily de hoy ha leído el BOCM del 26/12, que estaba pendiente. El del 29/12 ha fallado y se vuelve a pedir mañana.
 
