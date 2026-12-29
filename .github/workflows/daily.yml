@@ -90,9 +90,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           # Opcional: si no está configurada, el enricher se salta sin fallar.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          # Lo que no encaja sale en una línea (spec 010 del núcleo). Es privado:
-          # qué lleva no se escribe en el repo. Vacío = todo sale entero.
-          VIGIA_NO_ENCAJA: ${{ secrets.VIGIA_NO_ENCAJA }}
+          # Las ofertas que exigen algo de esto salen en una línea, al final del
+          # mensaje (spec 010 del núcleo). Una errata apaga la función entera.
+          VIGIA_NO_ENCAJA: >-
+            doctorado, qts, sin-visado, certificado-eeuu, habilitacion-alemana,
+            nacionalidad, idioma:frances, idioma:aleman, idioma:italiano,
+            idioma:portugues, idioma:catalan, ingles:c1
         run: |
           ARGS=""
           if [ -n "${{ github.event.inputs.since }}" ]; then

@@ -3,9 +3,10 @@
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
 **29/12/2026: núcleo v0.28.0**, con dos mejoras (D161-D165 del núcleo).
-- **Lo que no encaja, en una línea** ([spec 010](https://github.com/tragabytes/vigia-core/blob/main/specs/010-lo-que-no-encaja/spec.md)): las ofertas que exigen algo que quien las recibe no tiene salen al final del mensaje, con el motivo. **Apagado hasta que Laureano cree el secreto `VIGIA_NO_ENCAJA`** en este repo. Los códigos están en la spec; cuáles son los suyos no se escribe aquí, que es público.
+- **Lo que no encaja, en una línea** ([spec 010](https://github.com/tragabytes/vigia-core/blob/main/specs/010-lo-que-no-encaja/spec.md)): las ofertas que exigen algo que quien las recibe no tiene salen al final del mensaje, con el motivo. **Encendido el 29/12.** La lista está en `VIGIA_NO_ENCAJA`, en `.github/workflows/daily.yml`, a la vista (Laureano, 29/12: sin secreto). Para cambiarla, editar esa línea; los códigos están en la spec.
 - **Calendario** ([spec 009](https://github.com/tragabytes/vigia-core/blob/main/specs/009-calendario/spec.md)): el 1/9/2027 avisará de los lectores de español de Fulbright. La lista está en `calendario`, en `profile.py`.
-- **Por comprobar**: el daily del 30/12, y el primero con el secreto puesto (el log no debe decir «no se entiende»).
+- **Por comprobar**: el daily del 30/12. El log no debe decir «no se entiende», y si llega algo que no encaja, sale al final en una línea.
+- **Pendiente**: revisar cuánto se depende de GitHub ([relevo del núcleo](https://github.com/tragabytes/vigia-core/blob/main/RELEVO.md)).
 - **No se buscan** puestos de Historia enteramente en inglés (Laureano, 29/12): el alcance sigue igual.
 
 **28/12/2026, [daily](https://github.com/tragabytes/vigia-docencia/actions/runs/52253310651) leído: bien.** Seis ofertas nuevas de español en el extranjero, y los recordatorios de los profesores visitantes (cierran hoy) y de Secundaria en la Generalitat Valenciana (mañana).
