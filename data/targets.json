@@ -70,7 +70,7 @@
     "hits": 14,
     "active": true,
     "nearest_deadline": "2027-01-22",
-    "days_until": 24,
+    "days_until": 23,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -97,7 +97,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 2,
+    "days_until": 1,
     "urgent": true,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -148,9 +148,9 @@
     "desc": "Escuelas Oficiales de Idiomas (Español para extranjeros, especialidad 006)",
     "hits": 50,
     "active": true,
-    "nearest_deadline": "2026-12-29",
-    "days_until": 0,
-    "urgent": true,
+    "nearest_deadline": null,
+    "days_until": null,
+    "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
       "e473d71ab78a71e4",
@@ -260,7 +260,7 @@
     "hits": 9,
     "active": true,
     "nearest_deadline": "2027-02-01",
-    "days_until": 34,
+    "days_until": 33,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
