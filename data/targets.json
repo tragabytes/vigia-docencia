@@ -70,7 +70,7 @@
     "hits": 14,
     "active": true,
     "nearest_deadline": "2027-01-22",
-    "days_until": 23,
+    "days_until": 22,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -97,7 +97,7 @@
     "hits": 1,
     "active": true,
     "nearest_deadline": "2026-12-31",
-    "days_until": 1,
+    "days_until": 0,
     "urgent": true,
     "latest_phase": "convocatoria",
     "item_ids": [
@@ -260,7 +260,7 @@
     "hits": 9,
     "active": true,
     "nearest_deadline": "2027-02-01",
-    "days_until": 33,
+    "days_until": 32,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
